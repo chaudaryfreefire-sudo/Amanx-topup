@@ -1,9 +1,9 @@
 
 const packages = [
-  {name:"100 Diamonds",price:"NPR 150"},
-  {name:"310 Diamonds",price:"NPR 430"},
-  {name:"520 Diamonds",price:"NPR 700"},
-  {name:"1060 Diamonds",price:"NPR 1,400"}
+  {name:"115 Diamonds",price:"NPR 125"},
+  {name:"240 Diamonds",price:"NPR 455"},
+  {name:"610 Diamonds",price:"NPR 580"},
+  {name:"850 Diamonds",price:"NPR 790"},
 ];
 const SELLER_WHATSAPP = "9779761622395";
 const grid = document.getElementById("packageGrid");
