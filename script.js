@@ -7,6 +7,8 @@ const packages = [
 const SELLER_WHATSAPP = "9779761622395";
 const grid = document.getElementById("packageGrid");
 const select = document.getElementById("bundle");
+grid.innerHTML = "";
+select.innerHTML = '<option value="">Choose package</option>';
 packages.forEach((item) => {
   const card = document.createElement("article");
   card.className = "package";
