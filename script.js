@@ -7,7 +7,7 @@ const packages = [
 ];
 // Add your WhatsApp number with country code, digits only (Nepal example: 97798XXXXXXXX).
 // Replace this placeholder before publishing. Orders will not send until you do.
-const SELLER_WHATSAPP = "9779800000000";
+const SELLER_WHATSAPP = "9779761622395";
 
 const grid = document.getElementById("packageGrid");
 const select = document.getElementById("bundle");
