@@ -1,4 +1,3 @@
-
 const packages = [
   {name:"115 Diamonds",price:"NPR 125"},
   {name:"240 Diamonds",price:"NPR 455"},
