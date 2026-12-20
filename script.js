@@ -1,8 +1,10 @@
 const packages = [
-  {name:"115 Diamonds",price:"NPR 125"},
-  {name:"240 Diamonds",price:"NPR 455"},
-  {name:"610 Diamonds",price:"NPR 580"},
-  {name:"850 Diamonds",price:"NPR 790"}
+  {name:"115 Diamonds",price:"NPR 125",type:"Diamond"},
+  {name:"240 Diamonds",price:"NPR 455",type:"Diamond"},
+  {name:"610 Diamonds",price:"NPR 580",type:"Diamond"},
+  {name:"850 Diamonds",price:"NPR 790",type:"Diamond"},
+  {name:"Weekly Membership",price:"NPR 250",type:"Membership"},
+  {name:"Monthly Membership",price:"NPR 1,230",type:"Membership"}
 ];
 const SELLER_WHATSAPP = "9779761622395";
 const grid = document.getElementById("packageGrid");
@@ -12,14 +14,14 @@ select.innerHTML = '<option value="">Choose package</option>';
 packages.forEach((item) => {
   const card = document.createElement("article");
   card.className = "package";
-  card.innerHTML = `
+card.innerHTML = `
     <div style="color:#c18aff;font-size:25px">◆</div>
     <h3>${item.name}</h3>
-    <p>Free Fire diamond bundle</p>
+    <p>${item.type === "Membership" ? "Free Fire Membership" : "Free Fire diamond bundle"}</p>
     <strong>${item.price}</strong>
     <button type="button">Select package</button>
   `;
- card.querySelector("button").addEventListener("click", () => {
+card.querySelector("button").addEventListener("click", () => {
     select.value = item.name;
     document.getElementById("order").scrollIntoView({behavior:"smooth"});
   });
@@ -36,12 +38,12 @@ const playerId = document.getElementById("playerId").value.trim();
   const bundle = select.value;
   const contact = document.getElementById("contact").value.trim();
   const payment = document.getElementById("payment").value;
-
-  const chosen = packages.find(p => p.name === bundle);
+const chosen = packages.find(p => p.name === bundle);
   if (!chosen) return;
 const message = [
     "AmanX TopUp Order",
     "Game: Free Fire",
+    `Order type: ${chosen.type}`,
     `Player ID: ${playerId}`,
     `In-game name: ${playerName}`,
     `Package: ${bundle}`,
@@ -50,7 +52,7 @@ const message = [
     `Payment: ${payment}`,
     "Please confirm availability and payment instructions."
   ].join("\n");
- const url = `https://wa.me/${SELLER_WHATSAPP}?text=${encodeURIComponent(message)}`;
- window.open(url, "_blank");
+const url = `https://wa.me/${SELLER_WHATSAPP}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank");
 });
 document.getElementById("year")?.append(new Date().getFullYear());
