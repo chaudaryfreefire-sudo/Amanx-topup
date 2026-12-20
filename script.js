@@ -66,5 +66,4 @@ const message = [
  const url = `https://wa.me/${SELLER_WHATSAPP}?text=${encodeURIComponent(message)}`;
   window.open(url, "_blank");
 });
-
 document.getElementById("year")?.append(new Date().getFullYear());
