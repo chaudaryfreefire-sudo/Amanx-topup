@@ -35,7 +35,6 @@ document.getElementById("orderForm").addEventListener("submit", (event) => {
   const chosen = packages.find(p => p.name === bundle);
   if (!chosen) return;
   const message = `AmanX TopUp order%0AGame: Free Fire%0APlayer ID: ${encodeURIComponent(playerId)}%0AIn-game name: ${encodeURIComponent(playerName)}%0APackage: ${encodeURIComponent(bundle)}%0APrice shown: ${encodeURIComponent(chosen.price)}%0ACustomer contact: ${encodeURIComponent(contact)}%0APayment method: ${encodeURIComponent(payment)}%0APlease confirm availability and payment instructions.`;
-  
-  window.open(`https://wa.me/${SELLER_WHATSAPP}?text=${message}`, "_blank", "noopener");
+   window.open(`https://wa.me/${SELLER_WHATSAPP}?text=${message}`, "_blank", "noopener");
 });
 document.getElementById("year")?.append(new Date().getFullYear());
