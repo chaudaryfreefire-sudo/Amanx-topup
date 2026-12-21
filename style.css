@@ -1,29 +1,23 @@
-
 /* =====================================
    AMANX TOPUP - FIREBASE ORDER HISTORY
 ===================================== */
-
 .order-list {
   display: grid;
   gap: 18px;
   max-width: 850px;
   margin: 30px auto;
 }
-
 .order-card {
   text-align: left;
   padding: 25px;
   overflow-wrap: anywhere;
 }
-
 .order-card h3 {
   color: var(--gold);
 }
-
 .order-card p {
   margin: 10px 0;
 }
-
 .order-status {
   display: inline-block;
   padding: 5px 15px;
@@ -31,17 +25,14 @@
   font-weight: bold;
   font-size: 13px;
 }
-
 .order-status.pending {
   color: #ffd700;
   background: rgba(255,215,0,.12);
 }
-
 .order-status.completed {
   color: #65ff91;
   background: rgba(30,180,70,.12);
 }
-
 .admin-box {
   max-width: 700px;
   margin: 25px auto;
@@ -51,16 +42,13 @@
   border-radius: 18px;
   text-align: left;
 }
-
 .admin-box h3 {
   color: var(--gold);
   margin-bottom: 20px;
 }
-
 .admin-box[hidden] {
   display: none !important;
 }
-
 .admin-heading {
   display: flex;
   align-items: center;
@@ -68,27 +56,22 @@
   gap: 15px;
   flex-wrap: wrap;
 }
-
 .admin-box button:disabled {
   opacity: .6;
   cursor: not-allowed;
 }
-
 #adminMessage {
   margin-top: 15px;
   overflow-wrap: anywhere;
 }
-
 @media (max-width: 520px) {
   .admin-box {
     padding: 20px 15px;
   }
-
   .order-card {
     padding: 18px 14px;
   }
-
-  .admin-heading {
+ .admin-heading {
     align-items: flex-start;
     flex-direction: column;
   }
