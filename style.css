@@ -1,7 +1,18 @@
 
-/* =========================
-   AMANX TOPUP - MAIN STYLE
-========================= */
+/* =====================================
+   AMANX TOPUP - PREMIUM GAMING DESIGN
+   Black • Gold • Luxury
+===================================== */
+
+:root {
+  --gold: #ffd700;
+  --gold-light: #ffed91;
+  --gold-dark: #a87500;
+  --black: #080808;
+  --card: #15120c;
+  --white: #ffffff;
+  --muted: #b9b3a6;
+}
 
 * {
   margin: 0;
@@ -14,30 +25,31 @@ html {
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background:
-    radial-gradient(ellipse at top, #392000 0%, #130d05 48%, #050505 100%);
-  color: #ffffff;
-  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #080808;
+  color: var(--white);
   line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
 /* HEADER */
 
 header {
+  width: 100%;
+  min-height: 85px;
+  padding: 12px 7%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 15px 7%;
-  background: rgba(5, 5, 5, 0.97);
-  border-bottom: 2px solid #b8860b;
+  justify-content: space-between;
+  gap: 20px;
+  background: rgba(8, 8, 8, 0.96);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.4);
   position: sticky;
   top: 0;
-  z-index: 100;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  backdrop-filter: blur(15px);
 }
-
-/* LOGO */
 
 .logo {
   display: flex;
@@ -45,112 +57,127 @@ header {
   gap: 12px;
   text-decoration: none;
   color: white;
-  font-size: 22px;
-  font-weight: bold;
+  font-size: 23px;
+  font-weight: 900;
+  white-space: nowrap;
 }
 
 .logo img {
-  width: 65px;
-  height: 65px;
+  width: 58px;
+  height: 58px;
   object-fit: contain;
   display: block;
   border-radius: 12px;
 }
 
 .logo span {
-  color: #ffd700;
+  color: var(--gold);
 }
-
-/* NAVIGATION */
 
 nav {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 28px;
 }
 
 nav a {
-  color: #ffffff;
+  color: #ddd;
   text-decoration: none;
+  font-size: 14px;
   font-weight: bold;
   transition: 0.3s;
 }
 
 nav a:hover {
-  color: #ffd700;
+  color: var(--gold);
 }
 
-/* GENERAL SECTIONS */
+/* MAIN */
 
 main {
   width: 100%;
 }
 
 section {
-  padding: 65px 8%;
+  padding: 85px 8%;
+  scroll-margin-top: 90px;
+}
+
+section p {
+  color: var(--muted);
 }
 
 .eyebrow {
-  color: #ffb800;
+  color: var(--gold);
   font-size: 12px;
   font-weight: bold;
-  letter-spacing: 3px;
-  margin-bottom: 15px;
+  letter-spacing: 4px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
 }
 
 h1 {
-  font-size: clamp(42px, 8vw, 85px);
-  line-height: 1.05;
+  font-size: clamp(40px, 7vw, 82px);
+  line-height: 1.08;
   font-weight: 900;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
+  letter-spacing: -2px;
 }
 
 h1 span,
 h2 span {
-  color: #ffbd00;
+  color: var(--gold);
 }
 
 h2 {
-  font-size: 38px;
-  margin-bottom: 15px;
-}
-
-section p {
-  color: #c8c0b2;
+  font-size: clamp(28px, 4vw, 43px);
+  line-height: 1.2;
+  margin-bottom: 18px;
 }
 
 /* HERO */
 
 .hero {
-  min-height: 480px;
+  min-height: 520px;
+  margin: 30px 5%;
+  padding: 75px 8%;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: flex-start;
   position: relative;
   overflow: hidden;
+  border: 1px solid rgba(255, 215, 0, 0.45);
+  border-radius: 24px;
   background:
-    radial-gradient(circle at 80% 40%, #543000, transparent 35%),
-    linear-gradient(135deg, #241400, #080808 75%);
-  border: 1px solid #b8860b;
-  border-radius: 20px;
-  margin: 30px 5%;
-  padding: 65px 8%;
-  box-shadow: 0 0 30px rgba(218, 165, 32, 0.15);
+    radial-gradient(circle at 85% 40%, rgba(184, 134, 11, 0.25), transparent 35%),
+    linear-gradient(135deg, #201606, #090909 65%);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
 }
 
-.hero > p,
-.hero h1,
-.hero .btn {
+.hero > * {
   position: relative;
   z-index: 2;
 }
 
+.hero > p {
+  max-width: 550px;
+  font-size: 16px;
+}
+
 .hero-gem {
   position: absolute;
-  right: 10%;
-  top: 25%;
-  font-size: 150px;
-  color: rgba(255, 184, 0, 0.18);
+  right: 9%;
+  top: 20%;
+  font-size: clamp(100px, 18vw, 210px);
+  color: rgba(255, 215, 0, 0.12);
+  z-index: 1;
+  animation: floatGem 4s ease-in-out infinite;
+}
+
+@keyframes floatGem {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
 }
 
 /* BUTTONS */
@@ -158,23 +185,24 @@ section p {
 .btn,
 button {
   display: inline-block;
-  width: fit-content;
-  margin-top: 20px;
-  padding: 13px 24px;
-  background: linear-gradient(90deg, #b87500, #ffd700);
+  padding: 14px 28px;
+  margin-top: 22px;
+  border: 1px solid var(--gold);
+  border-radius: 9px;
+  background: linear-gradient(135deg, #a87500, #ffd700);
   color: #080808;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
+  font-size: 14px;
+  font-weight: 900;
   text-decoration: none;
   cursor: pointer;
-  transition: 0.3s;
+  transition: 0.3s ease;
 }
 
 .btn:hover,
 button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 18px rgba(255, 190, 0, 0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+  background: var(--gold-light);
 }
 
 /* PACKAGES */
@@ -191,39 +219,56 @@ button:hover {
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 22px;
-  margin-top: 35px;
+  gap: 24px;
+  margin-top: 42px;
 }
 
 .package {
-  background: linear-gradient(145deg, #21180b, #100d08);
-  border: 1px solid #b8860b;
-  border-radius: 15px;
-  padding: 25px 18px;
-  transition: 0.3s;
+  position: relative;
+  padding: 30px 20px;
+  background: linear-gradient(145deg, #201a0e, #100e09);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 17px;
+  transition: 0.35s ease;
+  overflow: hidden;
+}
+
+.package::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
 .package:hover {
-  transform: translateY(-7px);
-  border-color: #ffd700;
-  box-shadow: 0 0 22px rgba(255, 190, 0, 0.2);
+  transform: translateY(-9px);
+  border-color: var(--gold);
+  box-shadow: 0 12px 35px rgba(255, 215, 0, 0.12);
 }
 
 .package h3 {
+  color: white;
   font-size: 20px;
   margin: 12px 0;
-  color: #ffffff;
+}
+
+.package p {
+  font-size: 13px;
 }
 
 .package strong {
   display: block;
-  color: #ffd700;
-  font-size: 24px;
-  margin-top: 12px;
+  color: var(--gold);
+  font-size: 27px;
+  margin-top: 15px;
 }
 
 .package button {
   width: 100%;
+  margin-top: 20px;
 }
 
 /* ORDER SECTION */
@@ -231,42 +276,55 @@ button:hover {
 .order {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  background: linear-gradient(135deg, #1c1206, #080808);
-  border-top: 1px solid #a87500;
-  border-bottom: 1px solid #a87500;
+  gap: 45px;
+  align-items: center;
+  background:
+    radial-gradient(circle at top right, #30200a, transparent 45%),
+    #0b0b0b;
+  border-top: 1px solid var(--gold-dark);
+  border-bottom: 1px solid var(--gold-dark);
 }
 
 #orderForm {
-  background: #17120a;
-  border: 1px solid #8d6500;
-  border-radius: 15px;
-  padding: 25px;
+  width: 100%;
+  padding: 30px;
+  background: linear-gradient(145deg, #1c180f, #100e09);
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
 }
 
 #orderForm label {
   display: block;
-  color: #ffd700;
+  color: var(--gold);
+  font-size: 14px;
   font-weight: bold;
-  margin-bottom: 17px;
+  margin-bottom: 18px;
 }
 
 #orderForm input,
 #orderForm select {
   display: block;
   width: 100%;
-  padding: 13px;
-  margin-top: 7px;
-  background: #090909;
+  padding: 14px;
+  margin-top: 8px;
+  background: #080808;
   color: white;
-  border: 1px solid #705000;
-  border-radius: 7px;
+  border: 1px solid #594719;
+  border-radius: 8px;
   outline: none;
+  font-size: 14px;
 }
 
 #orderForm input:focus,
 #orderForm select:focus {
-  border-color: #ffd700;
+  border-color: var(--gold);
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.12);
+}
+
+#orderForm select option {
+  background: #111;
+  color: white;
 }
 
 #orderForm .btn {
@@ -275,75 +333,78 @@ button:hover {
 }
 
 #result {
-  margin-top: 12px;
-  color: #ffd700;
+  margin-top: 15px;
+  color: var(--gold);
+  font-size: 14px;
 }
 
 /* FOOTER */
 
 footer {
+  padding: 40px 15px;
   text-align: center;
-  padding: 30px 15px;
   background: #050505;
-  border-top: 1px solid #8d6500;
+  border-top: 1px solid rgba(255, 215, 0, 0.3);
 }
 
 footer b {
-  color: #ffd700;
-  font-size: 20px;
+  color: var(--gold);
+  font-size: 23px;
 }
 
 footer p {
-  color: #aaa;
-  font-size: 12px;
-  margin-top: 8px;
+  color: #999;
+  font-size: 13px;
+  margin-top: 10px;
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
 
 @media (max-width: 700px) {
 
   header {
     padding: 12px 5%;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 12px;
   }
 
   .logo {
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .logo img {
-    width: 50px;
-    height: 50px;
+    width: 48px;
+    height: 48px;
   }
 
   nav {
-    gap: 12px;
+    justify-content: center;
     flex-wrap: wrap;
+    gap: 10px 19px;
   }
 
   nav a {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   section {
-    padding: 45px 6%;
+    padding: 55px 6%;
   }
 
   .hero {
-    min-height: 400px;
-    margin: 18px 4%;
-    padding: 40px 6%;
+    min-height: 410px;
+    margin: 16px 4%;
+    padding: 40px 7%;
   }
 
   .hero-gem {
     right: 5%;
-    font-size: 90px;
+    top: 35%;
+    font-size: 100px;
   }
 
-  h2 {
-    font-size: 30px;
+  h1 {
+    letter-spacing: -1px;
   }
 
   .order {
@@ -351,13 +412,17 @@ footer p {
     gap: 25px;
   }
 
+  #orderForm {
+    padding: 22px 17px;
+  }
+
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 13px;
   }
 
   .package {
-    padding: 18px 10px;
+    padding: 20px 11px;
   }
 
   .package h3 {
@@ -365,17 +430,39 @@ footer p {
   }
 
   .package strong {
-    font-size: 19px;
+    font-size: 21px;
+  }
+
+  .package button {
+    padding: 12px 8px;
+    font-size: 12px;
   }
 }
 
-@media (max-width: 360px) {
+/* SMALL PHONES */
 
+@media (max-width: 360px) {
   .grid {
     grid-template-columns: 1fr;
   }
 
   nav {
-    gap: 8px;
+    gap: 9px;
+  }
+
+  .hero {
+    padding: 30px 6%;
+  }
+}
+
+/* REDUCE ANIMATION FOR ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
