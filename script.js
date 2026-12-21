@@ -19,7 +19,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
 
 /* =====================================
-   AMANX TOPUP - FIREBASE CONFIGURATION
+   AMANX TOPUP - FIREBASE CONFIG
 ===================================== */
 
 const firebaseConfig = {
@@ -40,6 +40,11 @@ const db = getDatabase(app);
 const SELLER_WHATSAPP = "9779761622395";
 const ADMIN_UID = "y38gzLsjMcV3NCRpJFGsn1CFR0r2";
 
+const isAdminPage =
+  window.location.pathname.toLowerCase().endsWith("/admin.html");
+
+const $ = id => document.getElementById(id);
+
 /* =====================================
    PACKAGES
 ===================================== */
@@ -57,48 +62,8 @@ const packages = [
   { name: "Monthly Membership", price: "NPR 1230", type: "Membership" }
 ];
 
-const $ = id => document.getElementById(id);
-
 /* =====================================
-   PACKAGE DISPLAY
-===================================== */
-
-const grid = $("packageGrid");
-const select = $("bundle");
-
-if (grid && select) {
-  grid.innerHTML = "";
-  select.innerHTML = '<option value="">Choose package</option>';
-
-  packages.forEach(item => {
-    const card = document.createElement("article");
-    card.className = "package";
-
-    card.innerHTML = `
-      <div style="color:#ffd700;font-size:25px">◆</div>
-      <h3>${item.name}</h3>
-      <p>Free Fire ${item.type} Top-Up</p>
-      <strong>${item.price}</strong>
-      <button type="button" class="btn">Select Package</button>
-    `;
-
-    card.querySelector("button").addEventListener("click", () => {
-      select.value = item.name;
-      $("order")?.scrollIntoView({ behavior: "smooth" });
-    });
-
-    grid.appendChild(card);
-
-    const option = document.createElement("option");
-    option.value = item.name;
-    option.textContent = `${item.name} — ${item.price}`;
-
-    select.appendChild(option);
-  });
-}
-
-/* =====================================
-   HELPER FUNCTIONS
+   HELPERS
 ===================================== */
 
 function escapeHTML(value) {
@@ -131,52 +96,87 @@ function formatDate(timestamp) {
   });
 }
 
-function unsubscribe(listener) {
-  if (typeof listener === "function") {
-    listener();
-  }
+function stopListener(listener) {
+  if (typeof listener === "function") listener();
 }
 
 /* =====================================
-   AUTHENTICATION STATE
+   CUSTOMER PACKAGE DISPLAY
+===================================== */
+
+function loadPackages() {
+  const grid = $("packageGrid");
+  const select = $("bundle");
+
+  if (!grid || !select) return;
+
+  grid.innerHTML = "";
+  select.innerHTML = '<option value="">Choose package</option>';
+
+  packages.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "package";
+
+    card.innerHTML = `
+      <div style="color:#ffd700;font-size:25px">◆</div>
+      <h3>${escapeHTML(item.name)}</h3>
+      <p>Free Fire ${escapeHTML(item.type)} Top-Up</p>
+      <strong>${escapeHTML(item.price)}</strong>
+      <button type="button" class="btn">Select Package</button>
+    `;
+
+    card.querySelector("button").addEventListener("click", () => {
+      select.value = item.name;
+      $("order")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    grid.appendChild(card);
+
+    const option = document.createElement("option");
+    option.value = item.name;
+    option.textContent = `${item.name} — ${item.price}`;
+
+    select.appendChild(option);
+  });
+}
+
+/* =====================================
+   AUTH STATE
 ===================================== */
 
 let currentUser = null;
 let anonymousSignInInProgress = false;
+let customerListener = null;
+let adminListener = null;
+let customerListenerUid = null;
 
-let customerOrdersUnsubscribe = null;
-let adminOrdersUnsubscribe = null;
+function stopCustomerOrders() {
+  stopListener(customerListener);
+  customerListener = null;
+  customerListenerUid = null;
+}
 
-let customerOrdersUid = null;
+function stopAdminOrders() {
+  stopListener(adminListener);
+  adminListener = null;
+}
 
 /* =====================================
    CUSTOMER ORDER HISTORY
 ===================================== */
 
-function stopCustomerOrders() {
-  unsubscribe(customerOrdersUnsubscribe);
-
-  customerOrdersUnsubscribe = null;
-  customerOrdersUid = null;
-}
-
 function loadCustomerOrders(uid) {
-  if (!uid || customerOrdersUid === uid) return;
-
-  stopCustomerOrders();
-
-  customerOrdersUid = uid;
-
   const container = $("customerOrders");
 
-  if (!container) return;
+  if (!container || !uid || customerListenerUid === uid) return;
+
+  stopCustomerOrders();
+  customerListenerUid = uid;
 
   container.innerHTML = '<p class="hint">Loading your orders...</p>';
 
-  const ordersRef = ref(db, `orders/${uid}`);
-
-  customerOrdersUnsubscribe = onValue(
-    ordersRef,
+  customerListener = onValue(
+    ref(db, `orders/${uid}`),
 
     snapshot => {
       container.innerHTML = "";
@@ -189,31 +189,25 @@ function loadCustomerOrders(uid) {
 
       const orders = Object.entries(snapshot.val())
         .map(([id, order]) => ({ id, ...order }))
-        .sort((a, b) =>
-          (b.createdAt || 0) - (a.createdAt || 0)
-        );
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
       orders.forEach(order => {
-        const status = order.status === "completed"
-          ? "completed"
-          : "pending";
+        const completed = order.status === "completed";
 
         const card = document.createElement("article");
         card.className = "package order-card";
 
         card.innerHTML = `
           <h3>Order #${escapeHTML(order.orderId || order.id)}</h3>
-
           <p><strong>Package:</strong> ${escapeHTML(order.bundle)}</p>
           <p><strong>Price:</strong> ${escapeHTML(order.price)}</p>
           <p><strong>Player ID:</strong> ${escapeHTML(order.playerId)}</p>
           <p><strong>Payment:</strong> ${escapeHTML(order.payment)}</p>
           <p><strong>Date:</strong> ${escapeHTML(formatDate(order.createdAt))}</p>
-
           <p>
             <strong>Status:</strong>
-            <span class="order-status ${status}">
-              ${status === "completed" ? "Completed" : "Pending"}
+            <span class="order-status ${completed ? "completed" : "pending"}">
+              ${completed ? "Completed" : "Pending"}
             </span>
           </p>
         `;
@@ -223,8 +217,7 @@ function loadCustomerOrders(uid) {
     },
 
     error => {
-      container.textContent =
-        "Unable to load orders: " + error.message;
+      container.textContent = "Unable to load orders: " + error.message;
     }
   );
 }
@@ -233,21 +226,14 @@ function loadCustomerOrders(uid) {
    ADMIN ORDER DASHBOARD
 ===================================== */
 
-function stopAdminOrders() {
-  unsubscribe(adminOrdersUnsubscribe);
-  adminOrdersUnsubscribe = null;
-}
-
 function loadAdminOrders() {
-  if (adminOrdersUnsubscribe) return;
-
   const container = $("allOrders");
 
-  if (!container) return;
+  if (!container || adminListener) return;
 
   container.innerHTML = '<p class="hint">Loading orders...</p>';
 
-  adminOrdersUnsubscribe = onValue(
+  adminListener = onValue(
     ref(db, "orders"),
 
     snapshot => {
@@ -267,21 +253,16 @@ function loadAdminOrders() {
         });
       });
 
-      allOrders.sort((a, b) =>
-        (b.createdAt || 0) - (a.createdAt || 0)
-      );
+      allOrders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
       allOrders.forEach(order => {
-        const status = order.status === "completed"
-          ? "completed"
-          : "pending";
+        const completed = order.status === "completed";
 
         const card = document.createElement("article");
         card.className = "package order-card";
 
         card.innerHTML = `
           <h3>Order #${escapeHTML(order.orderId || order.id)}</h3>
-
           <p><strong>Player ID:</strong> ${escapeHTML(order.playerId)}</p>
           <p><strong>Player Name:</strong> ${escapeHTML(order.playerName)}</p>
           <p><strong>Package:</strong> ${escapeHTML(order.bundle)}</p>
@@ -289,46 +270,38 @@ function loadAdminOrders() {
           <p><strong>Contact:</strong> ${escapeHTML(order.contact)}</p>
           <p><strong>Payment:</strong> ${escapeHTML(order.payment)}</p>
           <p><strong>Date:</strong> ${escapeHTML(formatDate(order.createdAt))}</p>
-
           <p>
             <strong>Status:</strong>
-            <span class="order-status ${status}">
-              ${status === "completed" ? "Completed" : "Pending"}
+            <span class="order-status ${completed ? "completed" : "pending"}">
+              ${completed ? "Completed" : "Pending"}
             </span>
           </p>
-
           <button type="button" class="btn status-button">
-            Mark as ${status === "completed" ? "Pending" : "Completed"}
+            Mark as ${completed ? "Pending" : "Completed"}
           </button>
         `;
 
         const button = card.querySelector(".status-button");
 
         button.addEventListener("click", async () => {
-          if (!currentUser || currentUser.uid !== ADMIN_UID) {
+          if (currentUser?.uid !== ADMIN_UID) {
             alert("Administrator access required.");
             return;
           }
 
           button.disabled = true;
-
-          const newStatus = status === "completed"
-            ? "pending"
-            : "completed";
-
           button.textContent = "Updating...";
 
           try {
             await update(
               ref(db, `orders/${order.uid}/${order.id}`),
-              { status: newStatus }
+              { status: completed ? "pending" : "completed" }
             );
-
           } catch (error) {
             alert("Could not update order: " + error.message);
             button.disabled = false;
             button.textContent =
-              `Mark as ${status === "completed" ? "Pending" : "Completed"}`;
+              `Mark as ${completed ? "Pending" : "Completed"}`;
           }
         });
 
@@ -337,26 +310,50 @@ function loadAdminOrders() {
     },
 
     error => {
-      container.textContent =
-        "Admin error: " + error.message;
+      container.textContent = "Admin error: " + error.message;
     }
   );
 }
 
 /* =====================================
-   FIREBASE AUTHENTICATION
+   AUTHENTICATION
 ===================================== */
 
 onAuthStateChanged(auth, async user => {
   currentUser = user;
 
-  if (!user) {
-    stopCustomerOrders();
-    stopAdminOrders();
+  if (isAdminPage) {
+    if (user?.uid === ADMIN_UID) {
+      $("adminLoginBox").hidden = true;
+      $("adminDashboard").hidden = false;
+      loadAdminOrders();
+    } else {
+      stopAdminOrders();
 
-    if ($("adminDashboard")) {
+      $("adminLoginBox").hidden = false;
       $("adminDashboard").hidden = true;
     }
+
+    return;
+  }
+
+  // Customer page: never show or load the admin dashboard.
+  stopAdminOrders();
+
+  if (user && !user.isAnonymous) {
+    stopCustomerOrders();
+
+    try {
+      await signOut(auth);
+    } catch (error) {
+      showMessage($("result"), error.message, true);
+    }
+
+    return;
+  }
+
+  if (!user) {
+    stopCustomerOrders();
 
     if (anonymousSignInInProgress) return;
 
@@ -364,14 +361,12 @@ onAuthStateChanged(auth, async user => {
 
     try {
       await signInAnonymously(auth);
-
     } catch (error) {
       showMessage(
         $("result"),
         "Customer login error: " + error.message,
         true
       );
-
     } finally {
       anonymousSignInInProgress = false;
     }
@@ -379,25 +374,8 @@ onAuthStateChanged(auth, async user => {
     return;
   }
 
-  if (user.uid === ADMIN_UID) {
-    stopCustomerOrders();
-
-    $("adminLoginBox").hidden = true;
-    $("adminDashboard").hidden = false;
-
-    loadAdminOrders();
-
-  } else {
-    stopAdminOrders();
-
-    $("adminLoginBox").hidden = false;
-    $("adminDashboard").hidden = true;
-
-    if (user.isAnonymous) {
-      loadCustomerOrders(user.uid);
-    } else {
-      stopCustomerOrders();
-    }
+  if (user.isAnonymous) {
+    loadCustomerOrders(user.uid);
   }
 });
 
@@ -405,211 +383,216 @@ onAuthStateChanged(auth, async user => {
    CUSTOMER ORDER SUBMISSION
 ===================================== */
 
-$("orderForm").addEventListener("submit", async event => {
-  event.preventDefault();
+function setupOrderForm() {
+  const form = $("orderForm");
+  if (!form) return;
 
-  const form = event.currentTarget;
-  const result = $("result");
-  const submitButton =
-    event.submitter || form.querySelector('button[type="submit"]');
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
 
-  const playerId = $("playerId").value.trim();
-  const playerName =
-    $("playerName").value.trim() || "Not provided";
+    const result = $("result");
+    const submitButton = event.submitter ||
+      form.querySelector('button[type="submit"]');
 
-  const bundle = select.value;
-  const contact = $("contact").value.trim();
-  const payment = $("payment").value;
+    const playerId = $("playerId").value.trim();
+    const playerName = $("playerName").value.trim() || "Not provided";
+    const bundle = $("bundle").value;
+    const contact = $("contact").value.trim();
+    const payment = $("payment").value;
 
-  const chosen = packages.find(item => item.name === bundle);
+    const chosen = packages.find(item => item.name === bundle);
 
-  if (!chosen) {
-    showMessage(result, "Please select a valid package.", true);
-    return;
-  }
+    if (!chosen) {
+      showMessage(result, "Please select a valid package.", true);
+      return;
+    }
 
-  if (!currentUser || !currentUser.isAnonymous) {
-    showMessage(
-      result,
-      "Customer login is not ready. Please refresh and try again.",
-      true
-    );
-    return;
-  }
-
-  if (!navigator.onLine) {
-    showMessage(
-      result,
-      "No internet connection. Please check your internet.",
-      true
-    );
-    return;
-  }
-
-  if (submitButton.disabled) return;
-
-  // Open the tab directly during the click to reduce popup blocking.
-  const whatsappWindow = window.open("about:blank", "_blank");
-
-  if (whatsappWindow) {
-    whatsappWindow.opener = null;
-  }
-
-  submitButton.disabled = true;
-  showMessage(result, "Saving your order...");
-
-  try {
-    const uid = currentUser.uid;
-
-    const ordersRef = ref(db, `orders/${uid}`);
-    const newOrderRef = push(ordersRef);
-
-    const order = {
-      orderId: newOrderRef.key,
-      playerId,
-      playerName,
-      bundle,
-      price: chosen.price,
-      type: chosen.type,
-      contact,
-      payment,
-      status: "pending",
-      createdAt: Date.now()
-    };
-
-    await set(newOrderRef, order);
-
-    const message = [
-      "AMANX TOPUP ORDER",
-      `Order ID: ${order.orderId}`,
-      "Game: Free Fire",
-      `Player ID: ${playerId}`,
-      `In-game Name: ${playerName}`,
-      `Package: ${bundle}`,
-      `Price: ${chosen.price}`,
-      `Contact: ${contact}`,
-      `Payment: ${payment}`,
-      "Status: Pending",
-      "Please confirm my order."
-    ].join("\n");
-
-    const url =
-      `https://wa.me/${SELLER_WHATSAPP}?text=${encodeURIComponent(message)}`;
-
-    showMessage(result, "Order saved successfully!");
-
-    form.reset();
-
-    $("order-history").scrollIntoView({
-      behavior: "smooth"
-    });
-
-    if (whatsappWindow) {
-      whatsappWindow.location.href = url;
-    } else {
+    if (!currentUser?.isAnonymous) {
       showMessage(
         result,
-        "Order saved! Click the WhatsApp link below to continue."
+        "Customer login is not ready. Please refresh and try again.",
+        true
+      );
+      return;
+    }
+
+    if (!navigator.onLine) {
+      showMessage(result, "Please check your internet connection.", true);
+      return;
+    }
+
+    if (submitButton.disabled) return;
+
+    // Open during the submit action to reduce popup blocking.
+    const whatsappWindow = window.open("about:blank", "_blank");
+
+    if (whatsappWindow) whatsappWindow.opener = null;
+
+    submitButton.disabled = true;
+    showMessage(result, "Saving your order...");
+
+    try {
+      const uid = currentUser.uid;
+      const newOrderRef = push(ref(db, `orders/${uid}`));
+
+      const order = {
+        orderId: newOrderRef.key,
+        playerId,
+        playerName,
+        bundle,
+        price: chosen.price,
+        type: chosen.type,
+        contact,
+        payment,
+        status: "pending",
+        createdAt: Date.now()
+      };
+
+      await set(newOrderRef, order);
+
+      const message = [
+        "AMANX TOPUP ORDER",
+        `Order ID: ${order.orderId}`,
+        "Game: Free Fire",
+        `Player ID: ${playerId}`,
+        `In-game Name: ${playerName}`,
+        `Package: ${bundle}`,
+        `Price: ${chosen.price}`,
+        `Contact: ${contact}`,
+        `Payment: ${payment}`,
+        "Status: Pending",
+        "Please confirm my order."
+      ].join("\n");
+
+      const url =
+        `https://wa.me/${SELLER_WHATSAPP}?text=${encodeURIComponent(message)}`;
+
+      form.reset();
+
+      showMessage(result, "Order saved successfully!");
+
+      $("order-history")?.scrollIntoView({ behavior: "smooth" });
+
+      if (whatsappWindow) {
+        whatsappWindow.location.href = url;
+      } else {
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "btn";
+        link.textContent = "Continue to WhatsApp";
+
+        result.appendChild(document.createElement("br"));
+        result.appendChild(link);
+      }
+
+    } catch (error) {
+      if (whatsappWindow) whatsappWindow.close();
+
+      showMessage(
+        result,
+        "Order saving failed: " + error.message,
+        true
       );
 
-      const link = document.createElement("a");
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.className = "btn";
-      link.textContent = "Continue to WhatsApp";
-
-      result.appendChild(document.createElement("br"));
-      result.appendChild(link);
+    } finally {
+      submitButton.disabled = false;
     }
-
-  } catch (error) {
-    if (whatsappWindow) {
-      whatsappWindow.close();
-    }
-
-    showMessage(
-      result,
-      "Order saving failed: " + error.message,
-      true
-    );
-
-  } finally {
-    submitButton.disabled = false;
-  }
-});
+  });
+}
 
 /* =====================================
    ADMIN LOGIN
 ===================================== */
 
-$("adminLoginForm").addEventListener("submit", async event => {
-  event.preventDefault();
+function setupAdminLogin() {
+  const form = $("adminLoginForm");
+  if (!form) return;
 
-  const email = $("adminEmail").value.trim();
-  const password = $("adminPassword").value;
-  const message = $("adminMessage");
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
 
-  const button =
-    event.submitter || event.currentTarget.querySelector('button[type="submit"]');
+    const email = $("adminEmail").value.trim();
+    const password = $("adminPassword").value;
+    const message = $("adminMessage");
 
-  button.disabled = true;
+    const button = event.submitter ||
+      form.querySelector('button[type="submit"]');
 
-  showMessage(message, "Checking admin account...");
+    button.disabled = true;
+    showMessage(message, "Checking administrator account...");
 
-  try {
-    const credential = await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
-    if (credential.user.uid !== ADMIN_UID) {
-      await signOut(auth);
-
-      throw new Error(
-        "This account is not authorized as administrator."
+    try {
+      const credential = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
       );
+
+      if (credential.user.uid !== ADMIN_UID) {
+        await signOut(auth);
+
+        throw new Error(
+          "This account is not authorized as administrator."
+        );
+      }
+
+      showMessage(message, "Admin login successful!");
+
+    } catch (error) {
+      showMessage(message, error.message, true);
+    } finally {
+      button.disabled = false;
     }
-
-    showMessage(message, "Admin login successful!");
-
-  } catch (error) {
-    showMessage(message, error.message, true);
-
-  } finally {
-    button.disabled = false;
-  }
-});
+  });
+}
 
 /* =====================================
    ADMIN LOGOUT
 ===================================== */
 
-$("adminLogout").addEventListener("click", async () => {
-  try {
+function setupAdminLogout() {
+  const button = $("adminLogout");
+  if (!button) return;
+
+  button.addEventListener("click", async () => {
+    button.disabled = true;
     stopAdminOrders();
 
-    await signOut(auth);
+    try {
+      await signOut(auth);
 
-    $("adminLoginForm").reset();
+      $("adminLoginForm")?.reset();
 
-    showMessage(
-      $("adminMessage"),
-      "You have logged out successfully."
-    );
-
-  } catch (error) {
-    showMessage(
-      $("adminMessage"),
-      "Logout failed: " + error.message,
-      true
-    );
-  }
-});
+      showMessage(
+        $("adminMessage"),
+        "You have logged out successfully."
+      );
+    } catch (error) {
+      showMessage(
+        $("adminMessage"),
+        "Logout failed: " + error.message,
+        true
+      );
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
 
 /* =====================================
-   FOOTER YEAR
+   START THE CORRECT PAGE
 ===================================== */
 
-$("year").textContent = new Date().getFullYear();
+if (isAdminPage) {
+  setupAdminLogin();
+  setupAdminLogout();
+} else {
+  loadPackages();
+  setupOrderForm();
+}
+
+if ($("year")) {
+  $("year").textContent = new Date().getFullYear();
+}
