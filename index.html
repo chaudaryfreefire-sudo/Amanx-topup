@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,21 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090611">
 
-  <title>AmanX TopUp Nepal | Free Fire Diamonds</title>
+  <title>AmanX TopUp | Free Fire Nepal</title>
 
-  <meta name="description" content="AmanX TopUp Nepal - Free Fire Diamonds and Memberships. Fast and easy WhatsApp ordering.">
-
-  <meta property="og:site_name" content="AmanX TopUp Nepal">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "AmanX TopUp Nepal",
-    "alternateName": "AmanX TopUp",
-    "url": "https://chaudaryfreefire-sudo.github.io/Amanx-topup/"
-  }
-  </script>
+  <meta name="description" content="AmanX TopUp - Free Fire Diamonds and Memberships in Nepal. Order easily through WhatsApp.">
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -30,15 +18,14 @@
 <!-- HEADER -->
 <header>
   <a class="logo" href="#">
-    <img src="./amanx-logo%20.jpeg" alt="AmanX TopUp Nepal Logo">
-    <span>AmanX TopUp Nepal</span>
+    <img src="./amanx-logo.jpeg" alt="AmanX TopUp Logo">
+    <span>AmanX TopUp</span>
   </a>
 
   <nav>
     <a href="#packages">Packages</a>
     <a href="#order">Order</a>
     <a href="#payment">Payment</a>
-    <a href="#store-hours">Store Hours</a>
   </nav>
 </header>
 
@@ -46,6 +33,7 @@
 
 <!-- HERO SECTION -->
 <section class="hero">
+
   <p class="eyebrow">FREE FIRE TOP-UP PORTAL</p>
 
   <h1>
@@ -55,7 +43,7 @@
 
   <p>
     Get your Free Fire Diamonds and Memberships
-    with AmanX TopUp Nepal.
+    with AmanX TopUp.
   </p>
 
   <a class="btn" href="#packages">
@@ -63,10 +51,12 @@
   </a>
 
   <div class="hero-gem">◆</div>
+
 </section>
 
 <!-- PACKAGES SECTION -->
 <section id="packages">
+
   <p class="eyebrow">CHOOSE YOUR BUNDLE</p>
 
   <h2>
@@ -78,6 +68,7 @@
   </p>
 
   <div id="packageGrid" class="grid"></div>
+
 </section>
 
 <!-- ORDER SECTION -->
@@ -149,6 +140,7 @@
     <div id="result" aria-live="polite"></div>
 
   </form>
+
 </section>
 
 <!-- PAYMENT SECTION -->
@@ -197,66 +189,18 @@
     <h3>Payment Completed?</h3>
 
     <p class="hint">
-      Choose your payment method and send your successful payment screenshot through WhatsApp.
+      Send your successful payment screenshot through WhatsApp.
     </p>
 
-    <div class="payment-proof-buttons">
+    <a
+      class="btn"
+      href="https://wa.me/9779761622395?text=Hello%20AmanX%20TopUp%2C%20I%20have%20completed%20my%20payment.">
 
-      <a
-        class="btn"
-        href="https://wa.me/9779761622395?text=Hello%20AmanX%20TopUp%20Nepal%2C%20I%20paid%20through%20eSewa.%20Here%20is%20my%20payment%20proof."
-        target="_blank"
-        rel="noopener">
-        Send eSewa Proof →
-      </a>
+      Send Payment Proof →
 
-      <a
-        class="btn"
-        href="https://wa.me/9779761622395?text=Hello%20AmanX%20TopUp%20Nepal%2C%20I%20paid%20through%20Khalti.%20Here%20is%20my%20payment%20proof."
-        target="_blank"
-        rel="noopener">
-        Send Khalti Proof →
-      </a>
-
-    </div>
+    </a>
 
   </div>
-</section>
-
-<!-- STORE HOURS SECTION -->
-<section id="store-hours" class="store-info">
-
-  <p class="eyebrow">AMANX TOPUP NEPAL</p>
-
-  <h2>Store <span>Hours</span></h2>
-
-  <div class="store-status">
-    <span id="storeStatus">Checking...</span>
-  </div>
-
-  <div class="store-times">
-
-    <div>
-      <span>Opening Time</span>
-      <h3>9:00 AM</h3>
-    </div>
-
-    <div>
-      <span>Closing Time</span>
-      <h3>10:00 PM</h3>
-    </div>
-
-  </div>
-
-  <div class="delivery-info">
-    <h3>⚡ Fast Delivery</h3>
-    <p>Estimated delivery: <strong>15–30 minutes</strong></p>
-    <small>After payment confirmation.</small>
-  </div>
-
-  <p class="hint">
-    Orders outside opening hours will be handled when the store opens.
-  </p>
 
 </section>
 
@@ -265,51 +209,18 @@
 <!-- FOOTER -->
 <footer>
 
-  <b>AX AMANX TOPUP NEPAL</b>
+  <b>AX AMANX TOPUP</b>
 
   <p>
     Independent fan-made storefront.
     Not affiliated with Garena or Free Fire.
   </p>
 
-  <p>© 2026 AmanX TopUp Nepal. All Rights Reserved.</p>
+  <p>© 2026 AmanX TopUp. All Rights Reserved.</p>
 
 </footer>
 
 <script src="script.js"></script>
 
-<!-- AUTOMATIC NEPAL STORE STATUS -->
-<script>
-function updateStoreStatus() {
-
-  const time = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Kathmandu",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23"
-  }).format(new Date());
-
-  const [hour, minute] = time.split(":").map(Number);
-  const currentTime = hour * 60 + minute;
-
-  const openingTime = 9 * 60;
-  const closingTime = 22 * 60;
-
-  const status = document.getElementById("storeStatus");
-
-  if (currentTime >= openingTime && currentTime < closingTime) {
-    status.textContent = "● OPEN NOW";
-    status.classList.remove("closed");
-  } else {
-    status.textContent = "● CLOSED NOW";
-    status.classList.add("closed");
-  }
-}
-
-updateStoreStatus();
-setInterval(updateStoreStatus, 60000);
-</script>
-
 </body>
 </html>
-```
