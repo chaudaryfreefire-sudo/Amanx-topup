@@ -9,8 +9,7 @@
   <title>AmanX TopUp | Free Fire Diamonds Nepal</title>
 
   <meta name="description" content="Buy Free Fire Diamonds, Weekly and Monthly Memberships in Nepal with AmanX TopUp. Easy WhatsApp ordering and local payment options.">
-
-  <meta name="keywords" content="AmanX TopUp, Free Fire Diamonds Nepal, Free Fire Membership Nepal, Gaming TopUp Nepal">
+  <meta name="keywords" content="AmanX TopUp, Free Fire Diamonds Nepal, Free Fire TopUp Nepal">
   <meta name="author" content="AmanX TopUp">
 
   <link rel="icon" href="./amanx-logo.jpeg" type="image/jpeg">
@@ -41,26 +40,37 @@
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <p class="eyebrow">WELCOME TO AMANX TOPUP</p>
+  <div class="hero-content">
+    <p class="eyebrow">WELCOME TO AMANX TOPUP</p>
 
-  <h1>
-    LEVEL UP.<br>
-    <span>POWER UP.</span>
-  </h1>
+    <h1>
+      LEVEL UP YOUR<br>
+      <span>GAMING EXPERIENCE</span>
+    </h1>
 
-  <p>
-    Your gaming journey deserves more.
-    Get Free Fire Diamonds and Memberships
-    with AmanX TopUp Nepal.
-  </p>
+    <p>
+      Get Free Fire Diamonds and Memberships
+      quickly and conveniently with AmanX TopUp Nepal.
+    </p>
 
-  <a class="btn" href="#packages">Explore Packages →</a>
-  <div class="hero-gem">◆</div>
+    <div class="hero-actions">
+      <a class="btn" href="#packages">Explore Packages →</a>
+      <a class="btn btn-outline" href="#order">Order Now</a>
+    </div>
+
+    <div class="hero-features">
+      <span>⚡ Easy Ordering</span>
+      <span>💳 Local Payments</span>
+      <span>🎮 Gaming Top-Up</span>
+    </div>
+  </div>
+
+  <div class="hero-gem" aria-hidden="true">◆</div>
 </section>
 
 <!-- BUSINESS HOURS -->
 <section id="business-hours" class="business-hours">
-  <p class="eyebrow">AMANX TOPUP SERVICE</p>
+  <p class="eyebrow">WE ARE HERE TO HELP</p>
   <h2>Our <span>Business Hours</span></h2>
 
   <div class="hours-card">
@@ -90,7 +100,7 @@
     </div>
 
     <div class="completion-time">
-      <span>Estimated Order Completion</span>
+      <span>Estimated Completion</span>
       <strong>15–30 Minutes</strong>
     </div>
 
@@ -101,218 +111,247 @@
   </div>
 </section>
 
-<!-- TRUST SECTION -->
-<section style="text-align:center;padding-top:25px;padding-bottom:25px;">
+<!-- WHY CHOOSE US -->
+<section class="features-section">
+  <p class="eyebrow">THE AMANX ADVANTAGE</p>
   <h2>Why Choose <span>AmanX?</span></h2>
 
   <div class="grid">
-    <div class="package">
-      <h3>⚡ Easy Ordering</h3>
-      <p>Place your order through WhatsApp.</p>
-    </div>
+    <article class="package">
+      <div class="feature-icon">⚡</div>
+      <h3>Easy Ordering</h3>
+      <p>Place your order conveniently through WhatsApp.</p>
+    </article>
 
-    <div class="package">
-      <h3>💳 Local Payments</h3>
-      <p>Pay using eSewa or Khalti.</p>
-    </div>
+    <article class="package">
+      <div class="feature-icon">💳</div>
+      <h3>Local Payments</h3>
+      <p>Choose eSewa or Khalti for your payment.</p>
+    </article>
 
-    <div class="package">
-      <h3>🎮 Gaming Focus</h3>
-      <p>Diamonds and Membership packages.</p>
-    </div>
+    <article class="package">
+      <div class="feature-icon">🎮</div>
+      <h3>Gaming Focus</h3>
+      <p>Choose from Diamonds and Membership packages.</p>
+    </article>
   </div>
 </section>
 
 <!-- PACKAGES -->
 <section id="packages">
-  <p class="eyebrow">CHOOSE YOUR BUNDLE</p>
+  <p class="eyebrow">CHOOSE YOUR POWER</p>
   <h2>Free Fire <span>Packages</span></h2>
-  <p class="hint">Choose your favourite Diamonds or Membership.</p>
+  <p class="hint">
+    Select your favourite Diamonds or Membership package.
+  </p>
+
+  <!-- JavaScript automatically creates package cards here -->
   <div id="packageGrid" class="grid"></div>
 </section>
 
 <!-- ORDER -->
 <section id="order" class="order">
-  <div>
-    <p class="eyebrow">READY WHEN YOU ARE</p>
+  <div class="order-info">
+    <p class="eyebrow">FAST AND SIMPLE</p>
 
     <h2>
       Place Your<br>
-      <span>Top-Up Order.</span>
+      <span>Top-Up Order</span>
     </h2>
 
     <p>
-      Complete the order details and continue through WhatsApp.
+      Complete the details and continue to WhatsApp
+      to confirm your order.
     </p>
 
-    <p style="margin-top:20px;">
-      <strong style="color:#ffd700;">Important Security Tip</strong>
-    </p>
-
-    <p>
-      Never share your game password, OTP or personal account password.
-    </p>
+    <div class="order-notice">
+      <strong>🔒 Account Safety</strong>
+      <p>
+        Never share your game password, OTP or personal account password.
+        Only your Player ID is required.
+      </p>
+    </div>
   </div>
 
-  <form id="orderForm">
-    <label>
-      Free Fire Player ID *
-      <input id="playerId" required inputmode="numeric"
-        placeholder="Enter Player ID">
-    </label>
+  <form id="orderForm" class="order-form">
+    <h3>Order Details</h3>
+    <p class="hint">Enter your information carefully.</p>
 
-    <label>
-      In-game Name
-      <input id="playerName" placeholder="Enter Game Name">
-    </label>
+    <label for="playerId">Free Fire Player ID *</label>
+    <input
+      id="playerId"
+      required
+      inputmode="numeric"
+      placeholder="Enter your Player ID"
+    >
 
-    <label>
-      Select Package *
-      <select id="bundle" required>
-        <option value="">Choose Package</option>
-      </select>
-    </label>
+    <label for="playerName">In-game Name</label>
+    <input
+      id="playerName"
+      placeholder="Enter your game name"
+    >
 
-    <label>
-      Contact Number *
-      <input id="contact" type="tel" required
-        inputmode="tel" placeholder="98XXXXXXXX">
-    </label>
+    <label for="bundle">Select Package *</label>
+    <select id="bundle" required>
+      <option value="">Choose Package</option>
+    </select>
 
-    <label>
-      Payment Method *
-      <select id="payment" required>
-        <option value="eSewa">eSewa</option>
-        <option value="Khalti">Khalti</option>
-      </select>
-    </label>
+    <label for="contact">Contact Number *</label>
+    <input
+      id="contact"
+      type="tel"
+      required
+      inputmode="tel"
+      placeholder="98XXXXXXXX"
+    >
 
-    <button type="submit" class="btn">Order on WhatsApp →</button>
+    <label for="payment">Payment Method *</label>
+    <select id="payment" required>
+      <option value="eSewa">eSewa</option>
+      <option value="Khalti">Khalti</option>
+    </select>
 
-    <p class="hint">Payment will be confirmed manually.</p>
+    <button type="submit" class="btn">
+      Order on WhatsApp →
+    </button>
+
+    <p class="hint">Payment confirmation is handled manually.</p>
     <div id="result" aria-live="polite"></div>
   </form>
 </section>
 
 <!-- HOW TO ORDER -->
-<section style="text-align:center;">
-  <p class="eyebrow">SIMPLE AND EASY</p>
+<section class="steps-section">
+  <p class="eyebrow">FOUR SIMPLE STEPS</p>
   <h2>How to <span>Order?</span></h2>
 
   <div class="grid">
-    <div class="package">
-      <h3>01. Select</h3>
+    <article class="package">
+      <div class="step-number">01</div>
+      <h3>Select</h3>
       <p>Choose your Diamonds or Membership.</p>
-    </div>
+    </article>
 
-    <div class="package">
-      <h3>02. Order</h3>
-      <p>Enter your Player ID and contact details.</p>
-    </div>
+    <article class="package">
+      <div class="step-number">02</div>
+      <h3>Enter Details</h3>
+      <p>Provide your Player ID and contact number.</p>
+    </article>
 
-    <div class="package">
-      <h3>03. Pay</h3>
-      <p>Use your preferred payment method.</p>
-    </div>
+    <article class="package">
+      <div class="step-number">03</div>
+      <h3>Pay</h3>
+      <p>Pay using your preferred payment method.</p>
+    </article>
 
-    <div class="package">
-      <h3>04. Confirm</h3>
-      <p>Send payment proof through WhatsApp.</p>
-    </div>
+    <article class="package">
+      <div class="step-number">04</div>
+      <h3>Confirm</h3>
+      <p>Send your payment proof through WhatsApp.</p>
+    </article>
   </div>
 </section>
 
 <!-- PAYMENT -->
-<section id="payment-info" class="order">
-  <div>
-    <p class="eyebrow">AMANX TOPUP PAYMENT</p>
-    <h2>Scan & <span>Pay.</span></h2>
+<section id="payment-info" class="payment-section">
+  <p class="eyebrow">SECURE LOCAL PAYMENT</p>
+  <h2>Scan & <span>Pay</span></h2>
 
-    <p>
-      Choose your payment method and scan the correct QR code.
-    </p>
+  <p class="hint">
+    Scan the correct QR code using your preferred payment app.
+  </p>
 
-    <p style="margin-top:15px;">
-      After payment, send your payment screenshot through WhatsApp.
-    </p>
+  <div class="payment-card">
+    <div>
+      <h3>eSewa Payment</h3>
+      <p class="hint">Scan using eSewa.</p>
+
+      <img
+        src="./esewa-qr.jpeg"
+        alt="AmanX TopUp eSewa Payment QR"
+        loading="lazy"
+      >
+    </div>
+
+    <div>
+      <h3>Khalti Payment</h3>
+      <p class="hint">Scan using Khalti.</p>
+
+      <img
+        src="./khalti-qr.jpeg"
+        alt="AmanX TopUp Khalti Payment QR"
+        loading="lazy"
+      >
+    </div>
   </div>
 
-  <div style="text-align:center;">
-    <h3>eSewa Payment</h3>
-    <p class="hint">Scan this QR using eSewa.</p>
-
-    <img src="./esewa-qr.jpeg"
-      alt="AmanX TopUp eSewa Payment QR"
-      width="250" loading="lazy"
-      style="max-width:100%;height:auto;background:white;padding:10px;border-radius:12px;">
-
-    <h3 style="margin-top:30px;">Khalti Payment</h3>
-    <p class="hint">Scan this QR using Khalti.</p>
-
-    <img src="./khalti-qr.jpeg"
-      alt="AmanX TopUp Khalti Payment QR"
-      width="250" loading="lazy"
-      style="max-width:100%;height:auto;background:white;padding:10px;border-radius:12px;">
-
-    <h3 style="margin-top:25px;">Payment Completed?</h3>
+  <div class="payment-confirm">
+    <h3>Payment Completed?</h3>
     <p class="hint">Send your successful payment screenshot.</p>
 
-    <a class="btn"
+    <a
+      class="btn"
       href="https://wa.me/9779761622395?text=Hello%20AmanX%20TopUp%2C%20I%20have%20completed%20my%20payment."
-      target="_blank" rel="noopener noreferrer">
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       Send Payment Proof →
     </a>
   </div>
 </section>
 
 <!-- ABOUT -->
-<section id="about" style="text-align:center;">
-  <p class="eyebrow">ABOUT OUR STORE</p>
+<section id="about" class="about-section">
+  <p class="eyebrow">GET TO KNOW US</p>
   <h2>About <span>AmanX TopUp</span></h2>
 
-  <p style="max-width:650px;margin:0 auto;">
+  <p>
     AmanX TopUp is an independent gaming top-up storefront based in Nepal.
     Our goal is to make ordering Free Fire Diamonds and Memberships
     simple and convenient. Contact us through WhatsApp for order assistance.
   </p>
 
   <a class="btn" href="https://wa.me/9779761622395"
-    target="_blank" rel="noopener noreferrer">
+     target="_blank" rel="noopener noreferrer">
     Contact Us →
   </a>
 </section>
 
 <!-- CUSTOMER ORDER HISTORY -->
 <section id="order-history">
-  <p class="eyebrow">TRACK YOUR PURCHASE</p>
+  <p class="eyebrow">YOUR PURCHASES</p>
   <h2>Your <span>Order History</span></h2>
-  <p class="hint">Check the status of your purchases.</p>
+  <p class="hint">Track the status of your orders.</p>
 
   <div id="customerOrders" class="order-list">
     <p class="hint">Loading your orders...</p>
   </div>
 </section>
 
-<!-- ADMIN DASHBOARD -->
+<!-- ADMIN PANEL -->
 <section id="admin-panel">
   <p class="eyebrow">AMANX MANAGEMENT</p>
   <h2>Admin <span>Dashboard</span></h2>
 
   <div id="adminLoginBox" class="admin-box">
-    <h3>Admin Login</h3>
+    <h3>Administrator Login</h3>
 
     <form id="adminLoginForm">
-      <label>
-        Admin Gmail
-        <input id="adminEmail" type="email"
-          placeholder="Enter admin Gmail" required>
-      </label>
+      <label for="adminEmail">Admin Gmail</label>
+      <input
+        id="adminEmail"
+        type="email"
+        placeholder="Enter admin Gmail"
+        required
+      >
 
-      <label>
-        Password
-        <input id="adminPassword" type="password"
-          placeholder="Enter password" required>
-      </label>
+      <label for="adminPassword">Password</label>
+      <input
+        id="adminPassword"
+        type="password"
+        placeholder="Enter password"
+        required
+      >
 
       <button type="submit" class="btn">Login</button>
       <p id="adminMessage" aria-live="polite"></p>
@@ -322,7 +361,9 @@
   <div id="adminDashboard" class="admin-box" hidden>
     <div class="admin-heading">
       <h3>All Customer Orders</h3>
-      <button id="adminLogout" type="button" class="btn">Logout</button>
+      <button id="adminLogout" type="button" class="btn">
+        Logout
+      </button>
     </div>
 
     <div id="allOrders" class="order-list">
@@ -335,13 +376,19 @@
 
 <!-- FOOTER -->
 <footer>
-  <b>AX AMANX TOPUP</b>
+  <div class="footer-brand">AMANX TOPUP</div>
 
   <p>Your Gaming. Your Power. Your AmanX.</p>
 
-  <p>
-    Independent fan-made storefront.
-    Not affiliated with Garena or Free Fire.
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#packages">Packages</a>
+    <a href="#order">Order</a>
+    <a href="#about">About</a>
+  </div>
+
+  <p class="footer-note">
+    Independent fan-made storefront. Not affiliated with Garena or Free Fire.
   </p>
 
   <p>
@@ -349,10 +396,10 @@
   </p>
 </footer>
 
-<!-- FIREBASE SCRIPT -->
+<!-- EXISTING JAVASCRIPT -->
 <script type="module" src="./script.js"></script>
 
-<!-- BUSINESS HOURS SCRIPT -->
+<!-- BUSINESS HOURS -->
 <script>
 function updateShopStatus() {
   const status = document.getElementById("shopStatus");
@@ -367,10 +414,7 @@ function updateShopStatus() {
   }).formatToParts(new Date());
 
   const values = {};
-
-  parts.forEach(part => {
-    values[part.type] = part.value;
-  });
+  parts.forEach(part => values[part.type] = part.value);
 
   let hour = Number(values.hour);
   const minute = Number(values.minute);
