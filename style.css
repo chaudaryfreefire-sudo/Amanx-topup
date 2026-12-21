@@ -1,3 +1,6 @@
+/* =========================
+   AMANX TOPUP - MAIN STYLE
+========================= */
 * {
   margin: 0;
   padding: 0;
@@ -19,20 +22,38 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 7%;
-  background: rgba(5, 5, 5, 0.95);
-  border-bottom: 1px solid #b8860b;
+  padding: 15px 7%;
+  background: rgba(5, 5, 5, 0.97);
+  border-bottom: 2px solid #b8860b;
   position: sticky;
   top: 0;
   z-index: 100;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+/* LOGO */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
 }
 .logo img {
-  width: 130px;
-  height: auto;
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
   display: block;
+  border-radius: 12px;
 }
+.logo span {
+  color: #ffd700;
+}
+/* NAVIGATION */
 nav {
   display: flex;
+  align-items: center;
   gap: 22px;
 }
 nav a {
@@ -89,6 +110,7 @@ section p {
   border: 1px solid #b8860b;
   border-radius: 20px;
   margin: 30px 5%;
+  padding: 65px 8%;
   box-shadow: 0 0 30px rgba(218, 165, 32, 0.15);
 }
 .hero > p,
@@ -229,13 +251,20 @@ footer p {
 /* MOBILE RESPONSIVE */
 @media (max-width: 700px) {
   header {
-    padding: 14px 5%;
+    padding: 12px 5%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .logo {
+    font-size: 18px;
   }
   .logo img {
-    width: 95px;
+    width: 50px;
+    height: 50px;
   }
   nav {
     gap: 12px;
+    flex-wrap: wrap;
   }
   nav a {
     font-size: 13px;
@@ -246,6 +275,7 @@ footer p {
   .hero {
     min-height: 400px;
     margin: 18px 4%;
+    padding: 40px 6%;
   }
   .hero-gem {
     right: 5%;
@@ -275,5 +305,8 @@ footer p {
 @media (max-width: 360px) {
   .grid {
     grid-template-columns: 1fr;
+  }
+ nav {
+    gap: 8px;
   }
 }
