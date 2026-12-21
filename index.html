@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -145,7 +145,6 @@
     Select your favourite Diamonds or Membership package.
   </p>
 
-  <!-- JavaScript automatically creates package cards here -->
   <div id="packageGrid" class="grid"></div>
 </section>
 
@@ -328,50 +327,6 @@
   </div>
 </section>
 
-<!-- ADMIN PANEL -->
-<section id="admin-panel" hidden>
-  <p class="eyebrow">AMANX MANAGEMENT</p>
-  <h2>Admin <span>Dashboard</span></h2>
-
-  <div id="adminLoginBox" class="admin-box">
-    <h3>Administrator Login</h3>
-
-    <form id="adminLoginForm">
-      <label for="adminEmail">Admin Gmail</label>
-      <input
-        id="adminEmail"
-        type="email"
-        placeholder="Enter admin Gmail"
-        required
-      >
-
-      <label for="adminPassword">Password</label>
-      <input
-        id="adminPassword"
-        type="password"
-        placeholder="Enter password"
-        required
-      >
-
-      <button type="submit" class="btn">Login</button>
-      <p id="adminMessage" aria-live="polite"></p>
-    </form>
-  </div>
-
-  <div id="adminDashboard" class="admin-box" hidden>
-    <div class="admin-heading">
-      <h3>All Customer Orders</h3>
-      <button id="adminLogout" type="button" class="btn">
-        Logout
-      </button>
-    </div>
-
-    <div id="allOrders" class="order-list">
-      <p class="hint">Loading orders...</p>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <!-- FOOTER -->
@@ -442,3 +397,4 @@ setInterval(updateShopStatus, 60000);
 
 </body>
 </html>
+```
