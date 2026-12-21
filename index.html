@@ -1,114 +1,226 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="google-site-verification" content="Esbn4Kpio1Oh2SZAwHm2FIuYPKvKPMErJ-_6fZ2u-1I">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090611">
-<title>AmanX TopUp | Free Fire Diamonds Nepal</title>
-<meta name="description" content="AmanX TopUp - Free Fire diamond top-up and membership packages in Nepal. Easy WhatsApp ordering.">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090611">
+
+  <title>AmanX TopUp | Free Fire Nepal</title>
+
+  <meta name="description" content="AmanX TopUp - Free Fire Diamonds and Memberships in Nepal. Order easily through WhatsApp.">
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+<!-- HEADER -->
 <header>
-<a class="logo" href="#">
- <img src="./amanx-logo.jpeg" alt="AmanX TopUp Logo">
-</a>
+  <a class="logo" href="#">
+    <img src="./amanx-logo.jpeg" alt="AmanX TopUp Logo">
+    <span>AmanX TopUp</span>
+  </a>
+
   <nav>
     <a href="#packages">Packages</a>
     <a href="#order">Order</a>
     <a href="#payment">Payment</a>
   </nav>
 </header>
+
 <main>
+
+<!-- HERO SECTION -->
 <section class="hero">
+
   <p class="eyebrow">FREE FIRE TOP-UP PORTAL</p>
-  <h1>LEVEL UP.<br><span>POWER UP.</span></h1>
-  <p>Choose your diamond package and prepare your Free Fire top-up order.</p>
-  <a class="btn" href="#packages">Explore packages ↓</a>
+
+  <h1>
+    LEVEL UP.<br>
+    <span>POWER UP.</span>
+  </h1>
+
+  <p>
+    Get your Free Fire Diamonds and Memberships
+    with AmanX TopUp.
+  </p>
+
+  <a class="btn" href="#packages">
+    Explore Packages →
+  </a>
+
   <div class="hero-gem">◆</div>
+
 </section>
+
+<!-- PACKAGES SECTION -->
 <section id="packages">
+
   <p class="eyebrow">CHOOSE YOUR BUNDLE</p>
-  <h2>Free Fire <span>Diamonds & Memberships</span></h2>
-  <p class="hint">Choose your package and order through WhatsApp.</p>
+
+  <h2>
+    Free Fire <span>Packages</span>
+  </h2>
+
+  <p class="hint">
+    Diamonds and Memberships available.
+  </p>
+
   <div id="packageGrid" class="grid"></div>
+
 </section>
+
+<!-- ORDER SECTION -->
 <section id="order" class="order">
+
   <div>
     <p class="eyebrow">READY WHEN YOU ARE</p>
-    <h2>Place your<br><span>top-up order.</span></h2>
-    <p>We never need your game password or OTP.</p>
-  </div>
-  <form id="orderForm">
-    <label>Free Fire Player ID *
-      <input id="playerId" required inputmode="numeric" placeholder="Enter Player ID">
-    </label>
-    <label>In-game name (optional)
-      <input id="playerName" placeholder="Game name">
-    </label>
-    <label>Diamond package *
-      <select id="bundle" required>
-        <option value="">Choose package</option>
-      </select>
-    </label>
-    <label>Contact number *
-      <input id="contact" required placeholder="98XXXXXXXX">
-    </label>
-    <label>Payment method
-      <select id="payment">
-        <option>eSewa</option>
-        <option>Khalti</option>
-      </select>
-    </label>
-    <button class="btn" type="submit">
-      Prepare order message →
-    </button>
-    <p class="hint">
-      Payment must be confirmed manually.
+
+    <h2>
+      Place your<br>
+      <span>Top-Up Order.</span>
+    </h2>
+
+    <p>
+      Order easily through WhatsApp.
+      Never share your game password or OTP.
     </p>
+  </div>
+
+  <form id="orderForm">
+
+    <label>
+      Free Fire Player ID *
+      <input
+        id="playerId"
+        required
+        inputmode="numeric"
+        placeholder="Enter Player ID">
+    </label>
+
+    <label>
+      In-game name
+      <input
+        id="playerName"
+        placeholder="Enter Game Name">
+    </label>
+
+    <label>
+      Select Package *
+      <select id="bundle" required>
+        <option value="">Choose Package</option>
+      </select>
+    </label>
+
+    <label>
+      Contact Number *
+      <input
+        id="contact"
+        required
+        placeholder="98XXXXXXXX">
+    </label>
+
+    <label>
+      Payment Method
+      <select id="payment">
+        <option value="eSewa">eSewa</option>
+        <option value="Khalti">Khalti</option>
+      </select>
+    </label>
+
+    <button type="submit" class="btn">
+      Order on WhatsApp →
+    </button>
+
+    <p class="hint">
+      Payment will be confirmed manually.
+    </p>
+
     <div id="result" aria-live="polite"></div>
+
   </form>
+
 </section>
+
 <!-- PAYMENT SECTION -->
 <section id="payment" class="order">
+
   <div>
     <p class="eyebrow">AMANX TOPUP PAYMENT</p>
-    <h2>Scan & <span>Pay.</span></h2>
-    <p>Choose your payment method and scan the QR code.</p>
+
+    <h2>
+      Scan & <span>Pay.</span>
+    </h2>
+
+    <p>
+      Choose your payment method and scan the QR code.
+    </p>
   </div>
+
   <div style="text-align:center">
+
     <h3>eSewa Payment</h3>
-    <p class="hint">Scan this QR code using eSewa.</p>
+
+    <p class="hint">
+      Scan this QR using eSewa.
+    </p>
+
     <img
-      src="esewa-qr.jpeg"
+      src="./esewa-qr.jpeg"
       alt="AmanX TopUp eSewa QR"
       width="250"
       style="max-width:100%;height:auto;background:white;padding:10px;border-radius:12px;"
     >
+
     <h3>Khalti Payment</h3>
-    <p class="hint">Scan this QR code using Khalti.</p>
+
+    <p class="hint">
+      Scan this QR using Khalti.
+    </p>
+
     <img
-      src="khalti-qr.jpeg"
+      src="./khalti-qr.jpeg"
       alt="AmanX TopUp Khalti QR"
       width="250"
       style="max-width:100%;height:auto;background:white;padding:10px;border-radius:12px;"
     >
-    <h3>Payment completed?</h3>
+
+    <h3>Payment Completed?</h3>
+
     <p class="hint">
-      Take a screenshot of your successful payment and send it to our WhatsApp.
+      Send your successful payment screenshot through WhatsApp.
     </p>
-    <a class="btn"
-       href="https://wa.me/9779761622395?text=Hello%20AmanX%20TopUp%2C%20I%20have%20completed%20my%20payment.%20I%20will%20send%20my%20payment%20screenshot.">
-       Send Payment Proof on WhatsApp →
+
+    <a
+      class="btn"
+      href="https://wa.me/9779761622395?text=Hello%20AmanX%20TopUp%2C%20I%20have%20completed%20my%20payment.">
+
+      Send Payment Proof →
+
     </a>
+
   </div>
+
 </section>
+
 </main>
+
+<!-- FOOTER -->
 <footer>
+
   <b>AX AMANX TOPUP</b>
-  <p>Independent fan-made storefront. Not affiliated with Garena or Free Fire.</p>
+
+  <p>
+    Independent fan-made storefront.
+    Not affiliated with Garena or Free Fire.
+  </p>
+
+  <p>© 2026 AmanX TopUp. All Rights Reserved.</p>
+
 </footer>
+
 <script src="script.js"></script>
+
 </body>
 </html>
