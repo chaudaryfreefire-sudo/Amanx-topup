@@ -1,7 +1,6 @@
 
 /* =========================================
-   AMANX TOPUP - COMPLETE PREMIUM REDESIGN
-   BLACK • GOLD • GAMING
+   AMANX TOPUP - PREMIUM BLACK & GOLD
 ========================================= */
 
 :root {
@@ -25,7 +24,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 100px;
 }
 
 body {
@@ -45,10 +44,7 @@ img {
   max-width: 100%;
 }
 
-button,
-input,
-select,
-textarea {
+button, input, select {
   font: inherit;
 }
 
@@ -56,21 +52,19 @@ button {
   cursor: pointer;
 }
 
-/* =========================================
-   HEADER & NAVIGATION
-========================================= */
+/* HEADER */
 
 header {
   position: sticky;
   top: 0;
   z-index: 1000;
   min-height: 76px;
-  padding: 12px 6%;
+  padding: 12px 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 25px;
-  background: rgba(7, 7, 7, .96);
+  gap: 20px;
+  background: rgba(7,7,7,.96);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(15px);
 }
@@ -93,21 +87,20 @@ header {
   color: var(--gold);
   font-size: 23px;
   font-weight: 900;
-  letter-spacing: 1px;
 }
 
 header nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
+  gap: 20px;
   flex-wrap: wrap;
 }
 
 header nav a {
   color: #ddd;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: bold;
   transition: .25s;
 }
 
@@ -115,9 +108,7 @@ header nav a:hover {
   color: var(--gold);
 }
 
-/* =========================================
-   GENERAL SECTIONS
-========================================= */
+/* GENERAL SECTIONS */
 
 section {
   padding: 75px 7%;
@@ -125,110 +116,145 @@ section {
 }
 
 section h2 {
-  color: var(--gold);
-  font-size: clamp(26px, 4vw, 38px);
+  color: var(--white);
+  font-size: clamp(27px, 4vw, 40px);
   font-weight: 900;
   text-align: center;
   margin-bottom: 15px;
 }
 
-section > p {
+section h2 span {
+  color: var(--gold);
+}
+
+.eyebrow {
+  color: var(--gold) !important;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.hint {
   color: var(--muted);
   text-align: center;
-  max-width: 700px;
-  margin: 0 auto 25px;
+  font-size: 14px;
 }
 
-.container {
-  width: 100%;
-  max-width: 1200px;
-  margin: auto;
-}
+/* HERO */
 
-/* =========================================
-   HERO SECTION
-========================================= */
-
-#home,
 .hero {
-  min-height: 520px;
+  min-height: 550px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 90px 10%;
   background:
-    radial-gradient(ellipse at center, rgba(255, 215, 0, .12), transparent 60%),
-    linear-gradient(135deg, #171207, #080808 65%);
-  padding: 90px 20px;
+    radial-gradient(ellipse at 80% 50%, rgba(255,215,0,.16), transparent 40%),
+    linear-gradient(135deg, #171207, #080808 70%);
+  overflow: hidden;
 }
 
-#home h1,
+.hero-content {
+  max-width: 750px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero .eyebrow {
+  text-align: left;
+}
+
 .hero h1 {
-  color: var(--white);
-  font-size: clamp(36px, 7vw, 65px);
-  line-height: 1.15;
+  color: white;
+  font-size: clamp(36px, 6vw, 68px);
+  line-height: 1.12;
   font-weight: 1000;
   margin-bottom: 20px;
 }
 
-#home h1 span,
 .hero h1 span {
   color: var(--gold);
 }
 
-#home p,
-.hero p {
-  color: #c7c7c7;
+.hero-content > p:not(.eyebrow) {
+  color: #ccc;
+  max-width: 580px;
   font-size: 17px;
-  max-width: 650px;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
 }
 
-/* =========================================
-   BUTTONS
-========================================= */
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero-features {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+  color: #ddd;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.hero-gem {
+  color: rgba(255,215,0,.8);
+  font-size: clamp(100px, 18vw, 220px);
+  text-shadow: 0 0 60px rgba(255,215,0,.3);
+  animation: gemFloat 4s ease-in-out infinite;
+}
+
+@keyframes gemFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(8deg); }
+}
+
+/* BUTTONS */
 
 .btn,
-button,
-input[type="submit"] {
+button {
   transition: .25s ease;
 }
 
 .btn {
   display: inline-block;
-  padding: 13px 28px;
-  border-radius: 8px;
+  padding: 13px 25px;
+  border-radius: 9px;
   background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
   color: #080808;
   font-weight: 900;
   border: none;
+  text-align: center;
 }
 
 .btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(255, 215, 0, .22);
+  box-shadow: 0 8px 25px rgba(255,215,0,.22);
 }
 
-/* =========================================
-   PACKAGE CARDS
-========================================= */
-
-#packages,
-#shop {
-  background: #0b0b0b;
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
 }
 
-#packageGrid,
-.package-grid {
+/* GRID AND PACKAGE CARDS */
+
+.grid,
+#packageGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 22px;
   max-width: 1150px;
-  margin: 35px auto;
+  margin: 35px auto 0;
 }
 
-.package-card {
+.package {
   background: linear-gradient(145deg, #1b180f, #101010);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -237,103 +263,249 @@ input[type="submit"] {
   transition: .3s ease;
 }
 
-.package-card:hover {
-  transform: translateY(-7px);
+.package:hover {
+  transform: translateY(-6px);
   border-color: var(--gold);
-  box-shadow: 0 12px 30px rgba(255, 215, 0, .1);
+  box-shadow: 0 12px 30px rgba(255,215,0,.1);
 }
 
-.package-card h3 {
+.package h3 {
   color: var(--gold);
-  font-size: 23px;
+  font-size: 20px;
   margin-bottom: 10px;
 }
 
-.package-card p {
-  color: #ddd;
+.package p {
+  color: #ccc;
   margin: 8px 0;
 }
 
-.package-card button {
+.package button {
   width: 100%;
   margin-top: 15px;
 }
 
-/* =========================================
-   ORDER FORM
-========================================= */
+/* SUPPORT OLD PACKAGE CLASS */
 
-#order,
-#order-section {
+.package-card {
+  background: linear-gradient(145deg, #1b180f, #101010);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px 18px;
+  text-align: center;
+}
+
+/* FEATURE CARDS */
+
+.feature-icon {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.features-section {
+  background: #0c0c0c;
+}
+
+.steps-section {
+  background: #101010;
+}
+
+.step-number {
+  color: var(--gold);
+  font-size: 35px;
+  font-weight: 1000;
+  margin-bottom: 10px;
+}
+
+/* ORDER SECTION */
+
+.order {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
   background:
-    radial-gradient(circle at top right, rgba(255, 215, 0, .07), transparent 40%),
+    radial-gradient(circle at top right, rgba(255,215,0,.07), transparent 40%),
     #090909;
 }
 
-#orderForm,
+.order-info h2 {
+  text-align: left;
+}
+
+.order-info > p:not(.eyebrow) {
+  color: #bbb;
+  margin: 15px 0;
+}
+
+.order-notice {
+  margin-top: 25px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255,215,0,.05);
+}
+
+.order-notice strong {
+  color: var(--gold);
+}
+
+.order-notice p {
+  color: #bbb;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* FORMS */
+
 .order-form {
-  max-width: 650px;
-  margin: 30px auto;
-  padding: 32px;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 30px;
   background: linear-gradient(145deg, #1b180f, #101010);
   border: 1px solid var(--border);
   border-radius: 20px;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, .3);
+  box-shadow: 0 15px 45px rgba(0,0,0,.3);
+}
+
+.order-form h3,
+.admin-box h3 {
+  color: var(--gold);
+  margin-bottom: 12px;
+  font-size: 22px;
 }
 
 label {
   display: block;
   color: var(--gold-light);
-  font-weight: 700;
-  margin: 15px 0 7px;
+  font-weight: bold;
+  margin: 14px 0 7px;
 }
 
 input,
 select,
 textarea {
   width: 100%;
-  padding: 14px 15px;
+  padding: 14px;
   border: 1px solid #393329;
   background: #090909;
   color: white;
   border-radius: 9px;
   outline: none;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(255, 215, 0, .08);
+  box-shadow: 0 0 0 3px rgba(255,215,0,.08);
 }
 
-#orderForm button,
-.order-form button,
-#orderForm input[type="submit"] {
+.order-form button {
   width: 100%;
-  padding: 15px;
-  background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
-  color: #080808;
-  border: none;
-  border-radius: 9px;
-  font-weight: 900;
-  margin-top: 12px;
+  margin-top: 15px;
 }
 
 #result {
-  margin-top: 18px;
+  margin-top: 15px;
   color: var(--gold);
   overflow-wrap: anywhere;
 }
 
-/* =========================================
-   PAYMENT SECTION
-========================================= */
+/* BUSINESS HOURS */
 
-#payment,
-.payment-section {
+.business-hours {
+  text-align: center;
   background: #101010;
+}
+
+.hours-card {
+  max-width: 550px;
+  margin: 35px auto 0;
+  padding: 30px;
+  background: linear-gradient(145deg, #201a0e, #100e09);
+  border: 1px solid rgba(255,215,0,.4);
+  border-radius: 18px;
+  text-align: left;
+}
+
+.hours-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  background: rgba(255,255,255,.04);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #aaa;
+}
+
+.hours-status.is-open {
+  color: var(--green);
+}
+
+.hours-status.is-open .status-dot {
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
+}
+
+.hours-status.is-closed {
+  color: #ff7070;
+}
+
+.hours-status.is-closed .status-dot {
+  background: #ff7070;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  color: #bbb;
+}
+
+.hours-row strong {
+  color: white;
+  text-align: right;
+}
+
+.completion-time {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  background: rgba(255,215,0,.08);
+}
+
+.completion-time strong {
+  color: var(--gold);
+}
+
+.hours-note {
+  color: #999;
+  font-size: 12px;
+  margin-top: 18px;
+  text-align: center;
+}
+
+/* PAYMENT */
+
+.payment-section {
+  background: #0b0b0b;
+  text-align: center;
 }
 
 .payment-card {
@@ -341,16 +513,25 @@ textarea:focus {
   margin: 30px auto;
   padding: 30px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 25px;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 18px;
-  text-align: center;
 }
 
-.payment-card img,
-#payment img {
+.payment-card > div {
+  padding: 18px;
+  background: #0d0d0d;
+  border-radius: 14px;
+  border: 1px solid rgba(255,215,0,.12);
+}
+
+.payment-card h3 {
+  color: var(--gold);
+}
+
+.payment-card img {
   width: 100%;
   max-width: 240px;
   display: block;
@@ -360,9 +541,43 @@ textarea:focus {
   padding: 8px;
 }
 
-/* =========================================
-   ORDER HISTORY
-========================================= */
+.payment-confirm {
+  max-width: 550px;
+  margin: 30px auto 0;
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #1b180f, #101010);
+}
+
+.payment-confirm h3 {
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.payment-confirm .btn {
+  margin-top: 15px;
+}
+
+/* ABOUT */
+
+.about-section {
+  background: #101010;
+  text-align: center;
+}
+
+.about-section > p:not(.eyebrow) {
+  max-width: 800px;
+  margin: 20px auto;
+  color: #bbb;
+  line-height: 1.9;
+}
+
+.about-section .btn {
+  margin-top: 10px;
+}
+
+/* CUSTOMER ORDER HISTORY */
 
 #order-history {
   background: #090909;
@@ -410,17 +625,15 @@ textarea:focus {
 
 .order-status.pending {
   color: var(--gold);
-  background: rgba(255, 215, 0, .12);
+  background: rgba(255,215,0,.12);
 }
 
 .order-status.completed {
   color: var(--green);
-  background: rgba(30, 180, 70, .12);
+  background: rgba(30,180,70,.12);
 }
 
-/* =========================================
-   ADMIN PANEL
-========================================= */
+/* ADMIN */
 
 #admin-panel {
   background: #0c0c0c;
@@ -434,11 +647,6 @@ textarea:focus {
   border: 1px solid var(--border);
   border-radius: 18px;
   text-align: left;
-}
-
-.admin-box h3 {
-  color: var(--gold);
-  margin-bottom: 20px;
 }
 
 .admin-box[hidden] {
@@ -472,120 +680,181 @@ textarea:focus {
   overflow-wrap: anywhere;
 }
 
-/* =========================================
-   ABOUT SECTION
-========================================= */
-
-#about {
-  background: #101010;
-}
-
-#about p {
-  max-width: 800px;
-  margin: 15px auto;
-  text-align: center;
-  color: #bbb;
-  line-height: 1.9;
-}
-
-/* =========================================
-   BUSINESS HOURS
-========================================= */
-
-.business-hours {
-  text-align: center;
-}
-
-.hours-card {
-  max-width: 550px;
-  margin: 35px auto 0;
-  padding: 30px;
-  background: linear-gradient(145deg, #201a0e, #100e09);
-  border: 1px solid rgba(255, 215, 0, .4);
-  border-radius: 18px;
-}
-
-/* =========================================
-   FOOTER
-========================================= */
+/* FOOTER */
 
 footer {
-  padding: 35px 20px;
+  padding: 40px 20px;
   background: #050505;
   border-top: 1px solid var(--border);
   text-align: center;
   color: #999;
 }
 
-footer a {
+.footer-brand {
   color: var(--gold);
+  font-size: 26px;
+  font-weight: 1000;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
 }
 
-footer p {
-  margin: 8px 0;
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 22px 0;
 }
 
-/* =========================================
-   RESPONSIVE MOBILE DESIGN
-========================================= */
+.footer-links a {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: bold;
+}
 
-@media (max-width: 768px) {
+.footer-links a:hover {
+  color: white;
+}
+
+.footer-note {
+  font-size: 12px;
+  color: #777;
+  margin: 18px 0;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
   header {
     flex-direction: column;
-    padding: 15px 12px;
-    gap: 14px;
+    padding: 14px 12px;
   }
 
   header nav {
     gap: 12px 18px;
   }
 
-  header nav a {
-    font-size: 13px;
+  .hero {
+    text-align: center;
+    justify-content: center;
   }
 
+  .hero .eyebrow {
+    text-align: center;
+  }
+
+  .hero-content > p:not(.eyebrow) {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions,
+  .hero-features {
+    justify-content: center;
+  }
+
+  .hero-gem {
+    display: none;
+  }
+
+  .order {
+    grid-template-columns: 1fr;
+  }
+
+  .order-info h2 {
+    text-align: center;
+  }
+
+  .order-info > p {
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
   section {
     padding: 55px 18px;
   }
 
-  #home,
   .hero {
-    min-height: 420px;
+    min-height: 440px;
     padding: 65px 18px;
   }
 
-  #packageGrid,
-  .package-grid {
+  .hero h1 {
+    font-size: 37px;
+  }
+
+  .hero-content > p:not(.eyebrow) {
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-features {
+    gap: 10px;
+    font-size: 11px;
+  }
+
+  .grid,
+  #packageGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 13px;
   }
 
-  .package-card {
+  .package {
     padding: 18px 12px;
   }
 
-  #orderForm,
-  .order-form {
+  .package h3 {
+    font-size: 17px;
+  }
+
+  .payment-card {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .order-form,
+  .admin-box {
     padding: 22px 16px;
   }
 
-  .admin-box {
-    padding: 22px 16px;
+  .hours-card {
+    padding: 20px 15px;
+  }
+
+  .hours-row,
+  .completion-time {
+    font-size: 13px;
   }
 
   .admin-heading {
     align-items: flex-start;
     flex-direction: column;
   }
+
+  .order-card {
+    padding: 18px 14px;
+  }
 }
 
 @media (max-width: 380px) {
-  #packageGrid,
-  .package-grid {
+  .grid,
+  #packageGrid {
     grid-template-columns: 1fr;
   }
 
   .logo span {
-    font-size: 20px;
+    font-size: 19px;
+  }
+
+  header nav {
+    gap: 10px;
   }
 }
