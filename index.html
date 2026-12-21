@@ -4,37 +4,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090611">
+  <meta name="theme-color" content="#080808">
 
-  <title>AmanX TopUp | Free Fire Nepal</title>
+  <title>AmanX TopUp | Free Fire Diamonds Nepal</title>
 
-  <meta name="description" content="AmanX TopUp - Free Fire Diamonds and Memberships in Nepal. Order easily through WhatsApp.">
+  <meta name="description" content="Buy Free Fire Diamonds, Weekly and Monthly Memberships in Nepal with AmanX TopUp. Easy WhatsApp ordering and local payment options.">
 
+  <meta name="keywords" content="AmanX TopUp, Free Fire Diamonds Nepal, Free Fire Membership Nepal, Gaming TopUp Nepal">
+
+  <meta name="author" content="AmanX TopUp">
+
+  <link rel="icon" href="./amanx-logo.jpeg" type="image/jpeg">
   <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
 <!-- HEADER -->
 <header>
-  <a class="logo" href="#">
+
+  <a class="logo" href="#home">
     <img src="./amanx-logo.jpeg" alt="AmanX TopUp Logo">
     <span>AmanX TopUp</span>
   </a>
 
   <nav>
+    <a href="#home">Home</a>
     <a href="#packages">Packages</a>
     <a href="#order">Order</a>
-    <a href="#payment">Payment</a>
+    <a href="#payment-info">Payment</a>
+    <a href="#about">About</a>
   </nav>
+
 </header>
 
 <main>
 
 <!-- HERO SECTION -->
-<section class="hero">
+<section class="hero" id="home">
 
-  <p class="eyebrow">FREE FIRE TOP-UP PORTAL</p>
+  <p class="eyebrow">WELCOME TO AMANX TOPUP</p>
 
   <h1>
     LEVEL UP.<br>
@@ -42,8 +52,9 @@
   </h1>
 
   <p>
-    Get your Free Fire Diamonds and Memberships
-    with AmanX TopUp.
+    Your gaming journey deserves more.
+    Get Free Fire Diamonds and Memberships
+    with AmanX TopUp Nepal.
   </p>
 
   <a class="btn" href="#packages">
@@ -53,6 +64,34 @@
   <div class="hero-gem">◆</div>
 
 </section>
+
+
+<!-- TRUST SECTION -->
+<section style="text-align:center;padding-top:25px;padding-bottom:25px;">
+
+  <h2>Why Choose <span>AmanX?</span></h2>
+
+  <div class="grid">
+
+    <div class="package">
+      <h3>⚡ Easy Ordering</h3>
+      <p>Place your order through WhatsApp.</p>
+    </div>
+
+    <div class="package">
+      <h3>💳 Local Payments</h3>
+      <p>Pay using eSewa or Khalti.</p>
+    </div>
+
+    <div class="package">
+      <h3>🎮 Gaming Focus</h3>
+      <p>Diamonds and Membership packages.</p>
+    </div>
+
+  </div>
+
+</section>
+
 
 <!-- PACKAGES SECTION -->
 <section id="packages">
@@ -64,30 +103,45 @@
   </h2>
 
   <p class="hint">
-    Diamonds and Memberships available.
+    Choose your favourite Diamonds or Membership.
   </p>
 
+  <!-- Packages are loaded from script.js -->
   <div id="packageGrid" class="grid"></div>
 
 </section>
+
 
 <!-- ORDER SECTION -->
 <section id="order" class="order">
 
   <div>
+
     <p class="eyebrow">READY WHEN YOU ARE</p>
 
     <h2>
-      Place your<br>
+      Place Your<br>
       <span>Top-Up Order.</span>
     </h2>
 
     <p>
-      Order easily through WhatsApp.
-      Never share your game password or OTP.
+      Complete the order details and continue
+      through WhatsApp.
     </p>
+
+    <p style="margin-top:20px;">
+      <strong style="color:#ffd700;">Important Security Tip</strong>
+    </p>
+
+    <p>
+      Never share your game password,
+      OTP or personal account password.
+    </p>
+
   </div>
 
+
+  <!-- ORDER FORM -->
   <form id="orderForm">
 
     <label>
@@ -100,7 +154,7 @@
     </label>
 
     <label>
-      In-game name
+      In-game Name
       <input
         id="playerName"
         placeholder="Enter Game Name">
@@ -117,13 +171,15 @@
       Contact Number *
       <input
         id="contact"
+        type="tel"
         required
+        inputmode="tel"
         placeholder="98XXXXXXXX">
     </label>
 
     <label>
-      Payment Method
-      <select id="payment">
+      Payment Method *
+      <select id="payment" required>
         <option value="eSewa">eSewa</option>
         <option value="Khalti">Khalti</option>
       </select>
@@ -143,10 +199,46 @@
 
 </section>
 
+
+<!-- HOW TO ORDER -->
+<section style="text-align:center;">
+
+  <p class="eyebrow">SIMPLE AND EASY</p>
+
+  <h2>How to <span>Order?</span></h2>
+
+  <div class="grid">
+
+    <div class="package">
+      <h3>01. Select</h3>
+      <p>Choose your Diamonds or Membership.</p>
+    </div>
+
+    <div class="package">
+      <h3>02. Order</h3>
+      <p>Enter your Player ID and contact details.</p>
+    </div>
+
+    <div class="package">
+      <h3>03. Pay</h3>
+      <p>Use your preferred payment method.</p>
+    </div>
+
+    <div class="package">
+      <h3>04. Confirm</h3>
+      <p>Send payment proof through WhatsApp.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
 <!-- PAYMENT SECTION -->
-<section id="payment" class="order">
+<section id="payment-info" class="order">
 
   <div>
+
     <p class="eyebrow">AMANX TOPUP PAYMENT</p>
 
     <h2>
@@ -154,11 +246,19 @@
     </h2>
 
     <p>
-      Choose your payment method and scan the QR code.
+      Choose your payment method and scan
+      the correct QR code.
     </p>
+
+    <p style="margin-top:15px;">
+      After payment, send your payment
+      screenshot through WhatsApp.
+    </p>
+
   </div>
 
-  <div style="text-align:center">
+
+  <div style="text-align:center;">
 
     <h3>eSewa Payment</h3>
 
@@ -168,12 +268,12 @@
 
     <img
       src="./esewa-qr.jpeg"
-      alt="AmanX TopUp eSewa QR"
+      alt="AmanX TopUp eSewa Payment QR"
       width="250"
-      style="max-width:100%;height:auto;background:white;padding:10px;border-radius:12px;"
-    >
+      loading="lazy"
+      style="max-width:100%;height:auto;background:white;padding:10px;border-radius:12px;">
 
-    <h3>Khalti Payment</h3>
+    <h3 style="margin-top:30px;">Khalti Payment</h3>
 
     <p class="hint">
       Scan this QR using Khalti.
@@ -181,20 +281,22 @@
 
     <img
       src="./khalti-qr.jpeg"
-      alt="AmanX TopUp Khalti QR"
+      alt="AmanX TopUp Khalti Payment QR"
       width="250"
-      style="max-width:100%;height:auto;background:white;padding:10px;border-radius:12px;"
-    >
+      loading="lazy"
+      style="max-width:100%;height:auto;background:white;padding:10px;border-radius:12px;">
 
-    <h3>Payment Completed?</h3>
+    <h3 style="margin-top:25px;">Payment Completed?</h3>
 
     <p class="hint">
-      Send your successful payment screenshot through WhatsApp.
+      Send your successful payment screenshot.
     </p>
 
     <a
       class="btn"
-      href="https://wa.me/9779761622395?text=Hello%20AmanX%20TopUp%2C%20I%20have%20completed%20my%20payment.">
+      href="https://wa.me/9779761622395?text=Hello%20AmanX%20TopUp%2C%20I%20have%20completed%20my%20payment."
+      target="_blank"
+      rel="noopener noreferrer">
 
       Send Payment Proof →
 
@@ -204,7 +306,40 @@
 
 </section>
 
+
+<!-- ABOUT SECTION -->
+<section id="about" style="text-align:center;">
+
+  <p class="eyebrow">ABOUT OUR STORE</p>
+
+  <h2>About <span>AmanX TopUp</span></h2>
+
+  <p style="max-width:650px;margin:0 auto;">
+
+    AmanX TopUp is an independent gaming
+    top-up storefront based in Nepal.
+
+    Our goal is to make ordering Free Fire
+    Diamonds and Memberships simple and convenient.
+
+    Contact us through WhatsApp for order assistance.
+
+  </p>
+
+  <a
+    class="btn"
+    href="https://wa.me/9779761622395"
+    target="_blank"
+    rel="noopener noreferrer">
+
+    Contact Us →
+
+  </a>
+
+</section>
+
 </main>
+
 
 <!-- FOOTER -->
 <footer>
@@ -212,14 +347,22 @@
   <b>AX AMANX TOPUP</b>
 
   <p>
+    Your Gaming. Your Power. Your AmanX.
+  </p>
+
+  <p>
     Independent fan-made storefront.
     Not affiliated with Garena or Free Fire.
   </p>
 
-  <p>© 2026 AmanX TopUp. All Rights Reserved.</p>
+  <p>
+    © 2026 AmanX TopUp. All Rights Reserved.
+  </p>
 
 </footer>
 
+
+<!-- JAVASCRIPT -->
 <script src="script.js"></script>
 
 </body>
