@@ -1,312 +1,109 @@
-/* =========================
-   AMANX TOPUP - MAIN STYLE
-========================= */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-html {
-  scroll-behavior: smooth;
-}
-body {
-  font-family: Arial, sans-serif;
-  background:
-    radial-gradient(ellipse at top, #392000 0%, #130d05 48%, #050505 100%);
-  color: #ffffff;
-  min-height: 100vh;
-  line-height: 1.6;
-}
-/* HEADER */
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 7%;
-  background: rgba(5, 5, 5, 0.97);
-  border-bottom: 2px solid #b8860b;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
-}
-/* LOGO */
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
+```css
+/* ==============================
+   AMANX TOPUP NEPAL
+   STORE HOURS & PAYMENT PROOF
+============================== */
+
+/* STORE HOURS */
+.store-info {
+  background: #171020;
+  border: 1px solid #d6a500;
+  border-radius: 15px;
+  padding: 25px 15px;
+  margin: 30px auto;
+  max-width: 750px;
+  text-align: center;
   color: white;
-  font-size: 22px;
+}
+
+.store-info h2 {
+  color: #ffd700;
+  margin-bottom: 15px;
+}
+
+.store-status {
+  margin: 15px;
   font-weight: bold;
 }
-.logo img {
-  width: 65px;
-  height: 65px;
-  object-fit: contain;
-  display: block;
+
+#storeStatus {
+  display: inline-block;
+  background: #263d20;
+  color: #8cff79;
+  padding: 9px 20px;
+  border-radius: 20px;
+}
+
+#storeStatus.closed {
+  background: #492222;
+  color: #ff8585;
+}
+
+.store-times {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  margin: 25px 0;
+}
+
+.store-times span,
+.delivery-info small {
+  color: #bbb;
+}
+
+.store-times h3 {
+  color: #ffd700;
+}
+
+.delivery-info {
+  background: #241b30;
+  padding: 15px;
   border-radius: 12px;
 }
-.logo span {
+
+.delivery-info h3 {
   color: #ffd700;
 }
-/* NAVIGATION */
-nav {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-nav a {
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: bold;
-  transition: 0.3s;
-}
-nav a:hover {
-  color: #ffd700;
-}
-/* GENERAL SECTIONS */
-main {
-  width: 100%;
-}
-section {
-  padding: 65px 8%;
-}
-.eyebrow {
-  color: #ffb800;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  margin-bottom: 15px;
-}
-h1 {
-  font-size: clamp(42px, 8vw, 85px);
-  line-height: 1.05;
-  font-weight: 900;
-  margin-bottom: 20px;
-}
-h1 span,
-h2 span {
-  color: #ffbd00;
-}
-h2 {
-  font-size: 38px;
-  margin-bottom: 15px;
-}
-section p {
-  color: #c8c0b2;
-}
-/* HERO */
-.hero {
-  min-height: 480px;
+
+/* TWO PAYMENT PROOF BUTTONS */
+.payment-proof-buttons {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 80% 40%, #543000, transparent 35%),
-    linear-gradient(135deg, #241400, #080808 75%);
-  border: 1px solid #b8860b;
-  border-radius: 20px;
-  margin: 30px 5%;
-  padding: 65px 8%;
-  box-shadow: 0 0 30px rgba(218, 165, 32, 0.15);
+  align-items: center;
+  gap: 15px;
+  margin: 25px auto;
 }
-.hero > p,
-.hero h1,
-.hero .btn {
-  position: relative;
-  z-index: 2;
-}
-.hero-gem {
-  position: absolute;
-  right: 10%;
-  top: 25%;
-  font-size: 150px;
-  color: rgba(255, 184, 0, 0.18);
-}
-/* BUTTONS */
-.btn,
-button {
-  display: inline-block;
-  width: fit-content;
-  margin-top: 20px;
-  padding: 13px 24px;
-  background: linear-gradient(90deg, #b87500, #ffd700);
-  color: #080808;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  text-decoration: none;
-  cursor: pointer;
-  transition: 0.3s;
-}
-.btn:hover,
-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 18px rgba(255, 190, 0, 0.5);
-}
-/* PACKAGES */
-#packages {
+
+.payment-proof-buttons a {
+  width: 85%;
+  max-width: 360px;
   text-align: center;
+  box-sizing: border-box;
 }
-.hint {
-  font-size: 13px;
-  margin-top: 10px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 22px;
-  margin-top: 35px;
-}
-.package {
-  background: linear-gradient(145deg, #21180b, #100d08);
-  border: 1px solid #b8860b;
-  border-radius: 15px;
-  padding: 25px 18px;
-  transition: 0.3s;
-}
-.package:hover {
-  transform: translateY(-7px);
-  border-color: #ffd700;
-  box-shadow: 0 0 22px rgba(255, 190, 0, 0.2);
-}
-.package h3 {
-  font-size: 20px;
-  margin: 12px 0;
-  color: #ffffff;
-}
-.package strong {
-  display: block;
-  color: #ffd700;
-  font-size: 24px;
-  margin-top: 12px;
-}
-.package button {
-  width: 100%;
-}
-/* ORDER SECTION */
-.order {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  background: linear-gradient(135deg, #1c1206, #080808);
-  border-top: 1px solid #a87500;
-  border-bottom: 1px solid #a87500;
-}
-#orderForm {
-  background: #17120a;
-  border: 1px solid #8d6500;
-  border-radius: 15px;
-  padding: 25px;
-}
-#orderForm label {
-  display: block;
-  color: #ffd700;
-  font-weight: bold;
-  margin-bottom: 17px;
-}
-#orderForm input,
-#orderForm select {
-  display: block;
-  width: 100%;
-  padding: 13px;
-  margin-top: 7px;
-  background: #090909;
+
+.esewa-proof {
+  background: #55a630;
   color: white;
-  border: 1px solid #705000;
-  border-radius: 7px;
-  outline: none;
 }
-#orderForm input:focus,
-#orderForm select:focus {
-  border-color: #ffd700;
+
+.khalti-proof {
+  background: #7138b8;
+  color: white;
 }
-#orderForm .btn {
-  width: 100%;
-  text-align: center;
-}
-#result {
-  margin-top: 12px;
-  color: #ffd700;
-}
-/* FOOTER */
-footer {
-  text-align: center;
-  padding: 30px 15px;
-  background: #050505;
-  border-top: 1px solid #8d6500;
-}
-footer b {
-  color: #ffd700;
-  font-size: 20px;
-}
-footer p {
-  color: #aaa;
-  font-size: 12px;
-  margin-top: 8px;
-}
+
 /* MOBILE RESPONSIVE */
-@media (max-width: 700px) {
-  header {
-    padding: 12px 5%;
-    flex-wrap: wrap;
-    gap: 12px;
+@media (max-width: 480px) {
+  .store-times {
+    gap: 20px;
   }
-  .logo {
-    font-size: 18px;
+
+  .store-info {
+    margin: 20px 10px;
+    padding: 20px 12px;
   }
-  .logo img {
-    width: 50px;
-    height: 50px;
-  }
-  nav {
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  nav a {
-    font-size: 13px;
-  }
-  section {
-    padding: 45px 6%;
-  }
-  .hero {
-    min-height: 400px;
-    margin: 18px 4%;
-    padding: 40px 6%;
-  }
-  .hero-gem {
-    right: 5%;
-    font-size: 90px;
-  }
-  h2 {
-    font-size: 30px;
-  }
-  .order {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .package {
-    padding: 18px 10px;
-  }
-  .package h3 {
-    font-size: 16px;
-  }
-  .package strong {
-    font-size: 19px;
+
+  .payment-proof-buttons a {
+    width: 100%;
   }
 }
-@media (max-width: 360px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
- nav {
-    gap: 8px;
-  }
-}
+```
