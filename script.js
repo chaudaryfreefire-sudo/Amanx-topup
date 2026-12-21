@@ -3,7 +3,6 @@ const packages = [
   {name:"115 Diamonds",price:"NPR 125",type:"Diamond"},
   {name:"240 Diamonds",price:"NPR 270",type:"Diamond"},
   {name:"355 Diamonds",price:"NPR 500",type:"Diamond"},
-  {name:"520 Diamonds",price:"NPR 700",type:"Diamond"},
   {name:"610 Diamonds",price:"NPR 580",type:"Diamond"},
   {name:"850 Diamonds",price:"NPR 790",type:"Diamond"},
   {name:"1090 Diamonds",price:"NPR 1050",type:"Diamond"},
