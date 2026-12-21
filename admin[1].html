@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>AmanX TopUp | Admin Panel</title>
+  <link rel="icon" href="./amanx-logo.jpeg" type="image/jpeg">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    [hidden] { display: none !important; }
+    .admin-page { min-height: 75vh; padding: 60px 20px; }
+    .admin-page .admin-box { max-width: 750px; margin: 25px auto; }
+    .admin-page input { width: 100%; }
+  </style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./index.html">
+    <img src="./amanx-logo.jpeg" alt="AmanX TopUp Logo">
+    <span>AmanX TopUp</span>
+  </a>
+  <nav><a href="./index.html">Customer Website</a></nav>
+</header>
+
+<main>
+  <section class="admin-page" id="admin-panel">
+    <p class="eyebrow">AMANX MANAGEMENT</p>
+    <h2>Admin <span>Dashboard</span></h2>
+
+    <div id="adminLoginBox" class="admin-box">
+      <h3>Administrator Login</h3>
+      <form id="adminLoginForm">
+        <label for="adminEmail">Admin Gmail</label>
+        <input id="adminEmail" type="email" placeholder="Enter admin Gmail"
+          autocomplete="username" required>
+
+        <label for="adminPassword">Password</label>
+        <input id="adminPassword" type="password" placeholder="Enter password"
+          autocomplete="current-password" required>
+
+        <button type="submit" class="btn">Login</button>
+        <p id="adminMessage" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div id="adminDashboard" class="admin-box" hidden>
+      <div class="admin-heading">
+        <h3>All Customer Orders</h3>
+        <button id="adminLogout" type="button" class="btn">Logout</button>
+      </div>
+      <div id="allOrders" class="order-list">
+        <p class="hint">Loading orders...</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-brand">AMANX TOPUP</div>
+  <p>Administrator Area</p>
+  <p>© <span id="year"></span> AmanX TopUp. All Rights Reserved.</p>
+</footer>
+
+<script type="module" src="./script.js"></script>
+</body>
+</html>
