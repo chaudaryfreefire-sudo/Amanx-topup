@@ -1,25 +1,48 @@
-
-/* =========================================
-   AMANX TOPUP - AUTO PAYMENT QR SCROLL
-========================================= */
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 110px;
+  color: var(--gold);
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: .04em;
 }
 
-#esewaPayment,
-#khaltiPayment,
-#nabilPayment {
-  scroll-margin-top: 110px;
-  transition: border 0.3s ease, box-shadow 0.3s ease,
-              transform 0.3s ease;
+.logo img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 12px;
 }
 
-#esewaPayment.payment-selected,
-#khaltiPayment.payment-selected,
-#nabilPayment.payment-selected {
-  border: 2px solid #f5c84b;
-  box-shadow: 0 0 25px rgba(245, 200, 75, 0.28);
-  transform: translateY(-3px);
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(12px, 1.8vw, 25px);
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #d6d8dc;
+  font-size: .88rem;
+  font-weight: 650;
+  transition: color .2s ease;
+}
+
+nav a:hover,
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+nav .nav-order {
+  padding: 9px 16px;
+  color: #090909;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+  border-radius: 999px;
+  font-weight: 850;
+}
+
+/* GLOBAL SECTION STYLES */
+
+main > section {
+  position: relative;
+  padding: clamp(65px, 8vw, 105px) clamp(18px, 7vw, 110px);
+  scroll-margin-top: 95px;
 }
