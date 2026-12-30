@@ -38,8 +38,7 @@ const auth = getAuth(app);
 const db = getDatabase(app);
 
 const SELLER_WHATSAPP = "9779761622395";
-const ADMIN_UID = "PASTE_YOUR_CORRECT_UID_HERE";
-const isAdminPage =
+const ADMIN_UID = "NshzRbRGjhOEbFnXTQHHUYMDtyx1";const isAdminPage =
   window.location.pathname.toLowerCase().endsWith("/admin.html");
 
 const $ = id => document.getElementById(id);
