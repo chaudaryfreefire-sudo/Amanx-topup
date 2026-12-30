@@ -336,7 +336,6 @@ onAuthStateChanged(auth, async user => {
     return;
   }
 
-  // Customer page: never show or load the admin dashboard.
   stopAdminOrders();
 
   if (user && !user.isAnonymous) {
@@ -422,7 +421,6 @@ function setupOrderForm() {
 
     if (submitButton.disabled) return;
 
-    // Open during the submit action to reduce popup blocking.
     const whatsappWindow = window.open("about:blank", "_blank");
 
     if (whatsappWindow) whatsappWindow.opener = null;
@@ -581,6 +579,42 @@ function setupAdminLogout() {
 }
 
 /* =====================================
+   AUTOMATIC PAYMENT QR SCROLL
+===================================== */
+
+function setupPaymentAutoScroll() {
+  const paymentSelect = $("payment");
+
+  if (!paymentSelect) return;
+
+  const paymentTargets = {
+    "eSewa": $("esewaPayment"),
+    "Khalti": $("khaltiPayment"),
+    "Nabil Bank": $("nabilPayment")
+  };
+
+  paymentSelect.addEventListener("change", () => {
+    const selectedCard = paymentTargets[paymentSelect.value];
+
+    // Remove highlight from all payment QR cards.
+    Object.values(paymentTargets).forEach(card => {
+      card?.classList.remove("payment-selected");
+    });
+
+    if (!selectedCard) return;
+
+    // Highlight the selected payment QR.
+    selectedCard.classList.add("payment-selected");
+
+    // Automatically scroll to the selected QR.
+    selectedCard.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  });
+}
+
+/* =====================================
    START THE CORRECT PAGE
 ===================================== */
 
@@ -590,6 +624,7 @@ if (isAdminPage) {
 } else {
   loadPackages();
   setupOrderForm();
+  setupPaymentAutoScroll();
 }
 
 if ($("year")) {
