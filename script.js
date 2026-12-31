@@ -641,6 +641,24 @@ function setupGoogleLogin() {
     }
   });
 }
+/* CUSTOMER SIGN OUT */
+
+function setupCustomerLogout() {
+  const button = $("customerLogout");
+  if (!button) return;
+
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+
+    try {
+      await signOut(auth);
+    } catch (error) {
+      alert("Sign out failed: " + error.message);
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
 if (isAdminPage) {
   setupAdminLogin();
   setupAdminLogout();
