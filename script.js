@@ -350,7 +350,8 @@ onAuthStateChanged(auth, user => {
   const orderForm = $("orderForm");
 
   if (user && !user.isAnonymous) {
-    if (signInButton) signInButton.hidden = true;
+   if (signInButton) signInButton.hidden = true;
+if ($("customerLogout")) $("customerLogout").hidden = false;
     if (orderForm) orderForm.hidden = false;
     loadCustomerOrders(user.uid);
   } else {
