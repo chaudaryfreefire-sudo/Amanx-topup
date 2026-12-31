@@ -58,7 +58,7 @@ const packages = [
   { name: "1240 Diamonds", price: "NPR 1200", type: "Diamond" },
   { name: "1850 Diamonds", price: "NPR 1700", type: "Diamond" },
   { name: "2530 Diamonds", price: "NPR 2250", type: "Diamond" },
-  { name: "5060 Diamonds", price: "NPR 4300", type: "Diamond" },
+  { name: "5060 Diamonds", price: "NPR 4500", type: "Diamond" },
   { name: "Weekly Membership", price: "NPR 250", type: "Membership" },
   { name: "Monthly Membership", price: "NPR 1230", type: "Membership" }
 ];
