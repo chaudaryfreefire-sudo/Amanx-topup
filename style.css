@@ -1016,3 +1016,19 @@ footer > p {
     animation-iteration-count: 1 !important;
   }
 }
+.package-diamond-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 10px rgba(40, 170, 255, 0.35));
+}
+
+.package-diamond-icon svg {
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.package:hover .package-diamond-icon svg {
+  transform: translateY(-4px) scale(1.1);
+}
