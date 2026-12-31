@@ -358,6 +358,7 @@ if ($("customerLogout")) $("customerLogout").hidden = false;
     stopCustomerOrders();
 
     if (signInButton) signInButton.hidden = false;
+if ($("customerLogout")) $("customerLogout").hidden = true;
     if (orderForm) orderForm.hidden = true;
 
     const container = $("customerOrders");
