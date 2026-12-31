@@ -1032,3 +1032,6 @@ footer > p {
 .package:hover .package-diamond-icon svg {
   transform: translateY(-4px) scale(1.1);
 }
+@media (prefers-reduced-motion: reduce) {
+  /* existing code */
+}
