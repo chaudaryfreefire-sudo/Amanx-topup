@@ -665,6 +665,7 @@ if (isAdminPage) {
 } else {
   loadPackages();
   setupGoogleLogin();
+  setupCustomerLogout();
   setupOrderForm();
   setupPaymentAutoScroll();
 }
