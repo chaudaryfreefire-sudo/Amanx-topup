@@ -644,10 +644,10 @@ if (isAdminPage) {
   setupAdminLogout();
 } else {
   loadPackages();
+  setupGoogleLogin();
   setupOrderForm();
   setupPaymentAutoScroll();
 }
-
 if ($("year")) {
   $("year").textContent = new Date().getFullYear();
 }
