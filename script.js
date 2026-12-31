@@ -119,7 +119,15 @@ function loadPackages() {
     card.className = "package";
 
     card.innerHTML = `
-      <div style="color:#ffd700;font-size:25px">◆</div>
+     <div class="package-diamond-icon">
+  <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+    <path d="M16 7h32l12 16-28 35L4 23z" fill="#39bfff"/>
+    <path d="M16 7l-12 16h18z" fill="#a8eaff"/>
+    <path d="M48 7l12 16H42z" fill="#1688e8"/>
+    <path d="M22 23h20L32 58z" fill="#0875d1"/>
+    <path d="M16 7h32l-6 16H22z" fill="#62d5ff"/>
+  </svg>
+</div>
       <h3>${escapeHTML(item.name)}</h3>
       <p>Free Fire ${escapeHTML(item.type)} Top-Up</p>
       <strong>${escapeHTML(item.price)}</strong>
