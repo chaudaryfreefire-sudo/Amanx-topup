@@ -1035,3 +1035,9 @@ footer > p {
 @media (prefers-reduced-motion: reduce) {
   /* existing code */
 }
+.google-nav-login {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+}
