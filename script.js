@@ -606,7 +606,39 @@ function setupPaymentAutoScroll() {
 /* =====================================
    START THE CORRECT PAGE
 ===================================== */
+/* =====================================
+   GOOGLE CUSTOMER LOGIN
+===================================== */
 
+function setupGoogleLogin() {
+  const button = $("googleSignIn");
+  if (!button) return;
+
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    button.textContent = "Signing in...";
+
+    try {
+      const provider = new GoogleAuthProvider();
+
+      provider.setCustomParameters({
+        prompt: "select_account"
+      });
+
+      await signInWithPopup(auth, provider);
+
+    } catch (error) {
+      showMessage(
+        $("googleLoginMessage"),
+        error.message,
+        true
+      );
+    } finally {
+      button.disabled = false;
+      button.textContent = "Continue with Google";
+    }
+  });
+}
 if (isAdminPage) {
   setupAdminLogin();
   setupAdminLogout();
