@@ -395,15 +395,14 @@ function setupOrderForm() {
       return;
     }
 
-    if (!currentUser?.isAnonymous) {
-      showMessage(
-        result,
-        "Customer login is not ready. Please refresh and try again.",
-        true
-      );
-      return;
-    }
-
+    if (!currentUser || currentUser.isAnonymous) {
+  showMessage(
+    result,
+    "Please sign in with Google before ordering.",
+    true
+  );
+  return;
+}
     if (!navigator.onLine) {
       showMessage(result, "Please check your internet connection.", true);
       return;
