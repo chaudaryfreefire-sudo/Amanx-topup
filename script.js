@@ -328,7 +328,7 @@ function loadAdminOrders() {
    AUTHENTICATION
 ===================================== */
 
-onAuthStateChanged(auth, async user => {
+onAuthStateChanged(auth, user => {
   currentUser = user;
 
   if (isAdminPage) {
@@ -338,52 +338,32 @@ onAuthStateChanged(auth, async user => {
       loadAdminOrders();
     } else {
       stopAdminOrders();
-
       $("adminLoginBox").hidden = false;
       $("adminDashboard").hidden = true;
     }
-
     return;
   }
 
   stopAdminOrders();
 
+  const signInButton = $("googleSignIn");
+  const orderForm = $("orderForm");
+
   if (user && !user.isAnonymous) {
-    stopCustomerOrders();
-
-    try {
-      await signOut(auth);
-    } catch (error) {
-      showMessage($("result"), error.message, true);
-    }
-
-    return;
-  }
-
-  if (!user) {
-    stopCustomerOrders();
-
-    if (anonymousSignInInProgress) return;
-
-    anonymousSignInInProgress = true;
-
-    try {
-      await signInAnonymously(auth);
-    } catch (error) {
-      showMessage(
-        $("result"),
-        "Customer login error: " + error.message,
-        true
-      );
-    } finally {
-      anonymousSignInInProgress = false;
-    }
-
-    return;
-  }
-
-  if (user.isAnonymous) {
+    if (signInButton) signInButton.hidden = true;
+    if (orderForm) orderForm.hidden = false;
     loadCustomerOrders(user.uid);
+  } else {
+    stopCustomerOrders();
+
+    if (signInButton) signInButton.hidden = false;
+    if (orderForm) orderForm.hidden = true;
+
+    const container = $("customerOrders");
+    if (container) {
+      container.innerHTML =
+        '<p class="hint">Sign in with Google to view your orders.</p>';
+    }
   }
 });
 
