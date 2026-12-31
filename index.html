@@ -414,7 +414,8 @@ function updateShopStatus() {
 
 updateShopStatus();
 setInterval(updateShopStatus, 60000);
+  // Automatic copyright year
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
-
 </body>
 </html>
