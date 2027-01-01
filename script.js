@@ -174,6 +174,7 @@ function stopAdminOrders() {
    CUSTOMER ORDER HISTORY
 ===================================== */
 
+
 function loadCustomerOrders(uid) {
   const container = $("customerOrders");
 
@@ -200,29 +201,80 @@ function loadCustomerOrders(uid) {
         .map(([id, order]) => ({ id, ...order }))
         .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
+      const table = document.createElement("div");
+      table.className = "customer-orders-table-wrap";
+
+      table.innerHTML = `
+        <table class="customer-orders-table">
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Total</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      `;
+
+      const tbody = table.querySelector("tbody");
+
       orders.forEach(order => {
         const completed = order.status === "completed";
+        const status = order.status || "pending";
 
-        const card = document.createElement("article");
-        card.className = "package order-card";
+        const row = document.createElement("tr");
 
-        card.innerHTML = `
-          <h3>Order #${escapeHTML(order.orderId || order.id)}</h3>
-          <p><strong>Package:</strong> ${escapeHTML(order.bundle)}</p>
-          <p><strong>Price:</strong> ${escapeHTML(order.price)}</p>
-          <p><strong>Player ID:</strong> ${escapeHTML(order.playerId)}</p>
-          <p><strong>Payment:</strong> ${escapeHTML(order.payment)}</p>
-          <p><strong>Date:</strong> ${escapeHTML(formatDate(order.createdAt))}</p>
-          <p>
-            <strong>Status:</strong>
+        row.innerHTML = `
+          <td>#${escapeHTML(order.orderId || order.id)}</td>
+          <td>${escapeHTML(formatDate(order.createdAt))}</td>
+          <td>
             <span class="order-status ${completed ? "completed" : "pending"}">
-              ${completed ? "Completed" : "Pending"}
+              ${escapeHTML(status.charAt(0).toUpperCase() + status.slice(1))}
             </span>
-          </p>
+          </td>
+          <td>${escapeHTML(order.price || "N/A")}</td>
+          <td>
+            <button type="button" class="btn view-order-btn">
+              View
+            </button>
+          </td>
         `;
 
-        container.appendChild(card);
+        const details = document.createElement("tr");
+        details.className = "customer-order-details-row";
+        details.hidden = true;
+
+        details.innerHTML = `
+          <td colspan="5">
+            <div class="customer-order-details">
+              <h3>Order Details</h3>
+              <p><strong>Order ID:</strong> ${escapeHTML(order.orderId || order.id)}</p>
+              <p><strong>Order Date:</strong> ${escapeHTML(formatDate(order.createdAt))}</p>
+              <p><strong>Player ID:</strong> ${escapeHTML(order.playerId)}</p>
+              <p><strong>Player Name:</strong> ${escapeHTML(order.playerName)}</p>
+              <p><strong>Package:</strong> ${escapeHTML(order.bundle)}</p>
+              <p><strong>Package Type:</strong> ${escapeHTML(order.type)}</p>
+              <p><strong>Contact:</strong> ${escapeHTML(order.contact)}</p>
+              <p><strong>Payment Method:</strong> ${escapeHTML(order.payment)}</p>
+              <p><strong>Total:</strong> ${escapeHTML(order.price)}</p>
+              <p><strong>Status:</strong> ${escapeHTML(status)}</p>
+            </div>
+          </td>
+        `;
+
+        row.querySelector(".view-order-btn").addEventListener("click", event => {
+          details.hidden = !details.hidden;
+          event.currentTarget.textContent = details.hidden ? "View" : "Close";
+        });
+
+        tbody.appendChild(row);
+        tbody.appendChild(details);
       });
+
+      container.appendChild(table);
     },
 
     error => {
@@ -230,6 +282,7 @@ function loadCustomerOrders(uid) {
     }
   );
 }
+
 
 /* =====================================
    ADMIN ORDER DASHBOARD
