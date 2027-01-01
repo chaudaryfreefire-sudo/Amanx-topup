@@ -1114,3 +1114,20 @@ footer > p {
     margin-top: 15px;
   }
 }
+/* =====================================
+   AMANX TOPUP - PREMIUM BACKGROUND
+===================================== */
+
+body {
+  background-image:
+    linear-gradient(
+      rgba(5, 5, 5, 0.78),
+      rgba(5, 5, 5, 0.88)
+    ),
+    url("./amanx-background.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
