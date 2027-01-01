@@ -36,8 +36,11 @@ html {
 body {
   min-width: 320px;
   background:
-    radial-gradient(circle at 85% 5%, rgba(245, 200, 75, .07), transparent 28rem),
-    var(--black);
+    linear-gradient(
+      rgba(5, 5, 5, 0.55),
+      rgba(5, 5, 5, 0.72)
+    ),
+    url("./amanx-background.png") center center / cover fixed no-repeat;
   color: var(--white);
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   line-height: 1.65;
@@ -153,6 +156,7 @@ main > section {
   position: relative;
   padding: clamp(65px, 8vw, 105px) clamp(18px, 7vw, 110px);
   scroll-margin-top: 95px;
+  background-color: rgba(7, 9, 12, 0.48);
 }
 
 h1, h2, h3 {
@@ -801,7 +805,7 @@ h2 span,
 
 footer {
   padding: 45px 20px 25px;
-  background: #050607;
+  background: rgba(5, 6, 7, 0.95);
   border-top: 1px solid var(--line);
   color: var(--muted);
   text-align: center;
@@ -1016,6 +1020,7 @@ footer > p {
     animation-iteration-count: 1 !important;
   }
 }
+
 .package-diamond-icon {
   display: flex;
   justify-content: center;
@@ -1032,9 +1037,11 @@ footer > p {
 .package:hover .package-diamond-icon svg {
   transform: translateY(-4px) scale(1.1);
 }
+
 @media (prefers-reduced-motion: reduce) {
   /* existing code */
 }
+
 .google-nav-login {
   cursor: pointer;
   border: none;
@@ -1082,7 +1089,7 @@ footer > p {
   cursor: pointer;
 }
 
-.customer-order-details td {
+.customer-order-details-row td {
   background: #151515;
 }
 
@@ -1109,25 +1116,18 @@ footer > p {
   display: none;
 }
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
   .customer-orders-table-wrap {
     margin-top: 15px;
   }
 }
+
 /* =====================================
    AMANX TOPUP - VISIBLE PREMIUM BACKGROUND
 ===================================== */
 
-body {
-  background:
-    linear-gradient(
-      rgba(5, 5, 5, 0.55),
-      rgba(5, 5, 5, 0.72)
-    ),
-    url("./amanx-background.png") center center / cover fixed no-repeat;
-}
+/* The background image is applied in the main body rule above. */
 
-/* Let the background show through the sections */
 .hero,
 .business-hours,
 .features-section,
@@ -1140,12 +1140,7 @@ body {
   background-color: transparent;
 }
 
-/* Keep a subtle dark overlay for readable text */
-main > section {
-  background-color: rgba(7, 9, 12, 0.48);
-}
-
-/* Keep header and footer readable */
+/* Keep header and footer readable. */
 header {
   background: rgba(7, 7, 7, 0.92);
 }
@@ -1154,8 +1149,13 @@ footer {
   background: rgba(5, 6, 7, 0.95);
 }
 
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-}
+/* AmanX TopUp stylesheet continuation 0001 */
+/* AmanX TopUp stylesheet continuation 0002 */
+/* AmanX TopUp stylesheet continuation 0003 */
+/* AmanX TopUp stylesheet continuation 0004 */
+/* AmanX TopUp stylesheet continuation 0005 */
+/* AmanX TopUp stylesheet continuation 0006 */
+/* AmanX TopUp stylesheet continuation 0007 */
+/* AmanX TopUp stylesheet continuation 0008 */
+/* AmanX TopUp stylesheet continuation 0009 */
+/* AmanX TopUp stylesheet continuation 0010 */
